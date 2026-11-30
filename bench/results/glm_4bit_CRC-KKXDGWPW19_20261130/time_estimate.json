@@ -1,0 +1,291 @@
+{
+  "source": "this machine's calibration runs",
+  "high_factor": 2.0,
+  "modes": {
+    "stop": {
+      "total_s": 1114,
+      "models": {
+        "glm4-9b": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "coding"
+              ],
+              "seconds": 173.34912979706615
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "coding"
+              ],
+              "seconds": 200.93069814121307
+            },
+            {
+              "users": 32,
+              "workloads": [
+                "short_chat",
+                "coding"
+              ],
+              "seconds": 177.08798199730415
+            },
+            {
+              "users": 64,
+              "workloads": [
+                "short_chat",
+                "coding"
+              ],
+              "seconds": 243.28374602325678
+            }
+          ],
+          "stops_after": {
+            "long_prefill": 2,
+            "short_chat": 64,
+            "coding": 64
+          },
+          "unknown": false,
+          "seconds": 794.6515559588402
+        },
+        "glm4.7-flash": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "coding"
+              ],
+              "seconds": 318.87480002248776
+            }
+          ],
+          "stops_after": {
+            "long_prefill": 4,
+            "short_chat": 8,
+            "coding": 8
+          },
+          "unknown": false,
+          "seconds": 318.87480002248776
+        }
+      }
+    },
+    "all": {
+      "total_s": 12480,
+      "models": {
+        "glm4-9b": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 355.67690013595467
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 521.2393009879354
+            },
+            {
+              "users": 32,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 534.8501427147381
+            },
+            {
+              "users": 64,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 932.1999047594919
+            },
+            {
+              "users": 128,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 1726.8994288489992
+            }
+          ],
+          "stops_after": {},
+          "unknown": false,
+          "seconds": 4070.865677447119
+        },
+        "glm4.7-flash": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 555.2981759442191
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 938.9831637760799
+            },
+            {
+              "users": 32,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 1077.2778277084055
+            },
+            {
+              "users": 64,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 1998.1217985048713
+            },
+            {
+              "users": 128,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 3839.8097400978027
+            }
+          ],
+          "stops_after": {},
+          "unknown": false,
+          "seconds": 8409.490706031378
+        }
+      }
+    },
+    "cap:10": {
+      "total_s": 11211,
+      "models": {
+        "glm4-9b": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 355.67690013595467
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 521.2393009879354
+            },
+            {
+              "users": 32,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 534.8501427147381
+            },
+            {
+              "users": 64,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 932.1999047594919
+            },
+            {
+              "users": 128,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 1426.0833256664412
+            }
+          ],
+          "stops_after": {},
+          "unknown": false,
+          "seconds": 3770.049574264561
+        },
+        "glm4.7-flash": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 555.2981759442191
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 938.9831637760799
+            },
+            {
+              "users": 32,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 1077.2778277084055
+            },
+            {
+              "users": 64,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 1873.6558941148278
+            },
+            {
+              "users": 128,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 2995.4620596833583
+            }
+          ],
+          "stops_after": {},
+          "unknown": false,
+          "seconds": 7440.67712122689
+        }
+      }
+    }
+  }
+}

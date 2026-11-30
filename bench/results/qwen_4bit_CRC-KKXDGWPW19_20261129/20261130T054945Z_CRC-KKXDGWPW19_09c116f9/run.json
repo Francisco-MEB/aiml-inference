@@ -1,0 +1,85 @@
+{
+  "run_id": "20261130T054945Z_CRC-KKXDGWPW19_09c116f9",
+  "phases": [
+    {
+      "phase": "idle_baseline",
+      "start_unix": 1796017785.465,
+      "end_unix": 1796017795.475,
+      "seconds": 10.0
+    },
+    {
+      "phase": "pull_verify",
+      "start_unix": 1796017795.475,
+      "end_unix": 1796017795.817,
+      "seconds": 0.3
+    },
+    {
+      "phase": "speed:qwen3.8-27b",
+      "start_unix": 1796017796.02,
+      "end_unix": 1796018057.48,
+      "seconds": 261.5
+    }
+  ],
+  "models": [
+    {
+      "key": "qwen3.8-27b",
+      "tag": "mlx-community/Qwen3.8-27B-4bit",
+      "fits_gpu": true,
+      "load_plus_warmup_s": 2.73,
+      "thinking_check": {
+        "pinned_setting": {
+          "reasoning_chars": 0,
+          "content_chars": 229,
+          "error": ""
+        }
+      },
+      "capped": [],
+      "reasoning_chars_total": 0,
+      "errors": 5,
+      "server": {
+        "engine": "mlx",
+        "startup_s": 2.1,
+        "slots": 8,
+        "context": 4096,
+        "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+        "model": "qwen3.8-27b"
+      },
+      "server_after": {}
+    }
+  ],
+  "quality": [],
+  "models_skipped": [],
+  "servers": [
+    {
+      "engine": "mlx",
+      "startup_s": 2.1,
+      "slots": 8,
+      "context": 4096,
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "/Users/aiml_club/aiml-inference/serving/mlx",
+        "--frozen",
+        "mlx_lm.server",
+        "--model",
+        "/Users/aiml_club/aiml-inference/models/mac/mini/models--mlx-community--Qwen3.8-27B-4bit/snapshots/b935172e4bb5dcd0543774a34748fb92422e3027",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8100",
+        "--max-tokens",
+        "4096",
+        "--decode-concurrency",
+        "8",
+        "--prompt-concurrency",
+        "8",
+        "--chat-template-args",
+        "{\"enable_thinking\":false}"
+      ],
+      "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+      "model": "qwen3.8-27b"
+    }
+  ],
+  "total_seconds": 272
+}

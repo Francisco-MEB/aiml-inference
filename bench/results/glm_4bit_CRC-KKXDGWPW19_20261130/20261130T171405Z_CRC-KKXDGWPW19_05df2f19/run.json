@@ -1,0 +1,85 @@
+{
+  "run_id": "20261130T171405Z_CRC-KKXDGWPW19_05df2f19",
+  "phases": [
+    {
+      "phase": "idle_baseline",
+      "start_unix": 1796058845.992,
+      "end_unix": 1796058855.996,
+      "seconds": 10.0
+    },
+    {
+      "phase": "pull_verify",
+      "start_unix": 1796058855.996,
+      "end_unix": 1796058856.269,
+      "seconds": 0.3
+    },
+    {
+      "phase": "speed:glm4.7-flash",
+      "start_unix": 1796058856.471,
+      "end_unix": 1796059092.499,
+      "seconds": 236.0
+    }
+  ],
+  "models": [
+    {
+      "key": "glm4.7-flash",
+      "tag": "mlx-community/GLM-4.7-Flash-4bit",
+      "fits_gpu": true,
+      "load_plus_warmup_s": 0.49,
+      "thinking_check": {
+        "pinned_setting": {
+          "reasoning_chars": 0,
+          "content_chars": 276,
+          "error": ""
+        }
+      },
+      "capped": [],
+      "reasoning_chars_total": 0,
+      "errors": 0,
+      "server": {
+        "engine": "mlx",
+        "startup_s": 2.0,
+        "slots": 4,
+        "context": 4096,
+        "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+        "model": "glm4.7-flash"
+      },
+      "server_after": {}
+    }
+  ],
+  "quality": [],
+  "models_skipped": [],
+  "servers": [
+    {
+      "engine": "mlx",
+      "startup_s": 2.0,
+      "slots": 4,
+      "context": 4096,
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "/Users/aiml_club/aiml-inference/serving/mlx",
+        "--frozen",
+        "mlx_lm.server",
+        "--model",
+        "/Users/aiml_club/aiml-inference/models/mac/mini/models--mlx-community--GLM-4.7-Flash-4bit/snapshots/1454cffb1a21737e162f508e5bc70be9def89276",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8100",
+        "--max-tokens",
+        "4096",
+        "--decode-concurrency",
+        "4",
+        "--prompt-concurrency",
+        "4",
+        "--chat-template-args",
+        "{\"enable_thinking\":false}"
+      ],
+      "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+      "model": "glm4.7-flash"
+    }
+  ],
+  "total_seconds": 247
+}

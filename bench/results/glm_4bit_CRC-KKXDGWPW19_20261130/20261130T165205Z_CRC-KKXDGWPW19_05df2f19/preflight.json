@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "problems": [],
+  "info": {
+    "busy_foreign_processes": [],
+    "foreign_inference_servers": [],
+    "ollama_11434_loaded": null,
+    "mem_total_gib": 32.0,
+    "mem_available_gib": 24.1,
+    "loadavg": [
+      1.083984375,
+      1.23876953125,
+      1.49951171875
+    ],
+    "foreign_cpu_pct_now": 22.8,
+    "who": [
+      "splayfor         console      Nov 12 12:07"
+    ]
+  }
+}

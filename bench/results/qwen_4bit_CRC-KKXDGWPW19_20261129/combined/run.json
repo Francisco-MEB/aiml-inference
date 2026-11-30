@@ -1,0 +1,459 @@
+{
+  "run_id": "combined",
+  "phases": [
+    {
+      "phase": "idle_baseline",
+      "start_unix": 1796014664.989,
+      "end_unix": 1796014675.0,
+      "seconds": 10.0
+    }
+  ],
+  "models": [
+    {
+      "key": "qwen3.5-9b (4bit)",
+      "tag": "mlx-community/Qwen3.5-9B-4bit",
+      "fits_gpu": true,
+      "load_plus_warmup_s": 0.74,
+      "thinking_check": {
+        "pinned_setting": {
+          "reasoning_chars": 0,
+          "content_chars": 291,
+          "error": ""
+        }
+      },
+      "capped": [],
+      "reasoning_chars_total": 0,
+      "errors": 32,
+      "server": {
+        "engine": "mlx",
+        "startup_s": 2.1,
+        "slots": 16,
+        "context": 4096,
+        "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+        "model": "qwen3.5-9b"
+      },
+      "server_after": {},
+      "slots": "16",
+      "memory_by_slots": {
+        "1": null,
+        "2": null,
+        "4": null,
+        "8": null,
+        "16": null
+      }
+    },
+    {
+      "key": "qwen3.8-27b (4bit)",
+      "tag": "mlx-community/Qwen3.8-27B-4bit",
+      "fits_gpu": true,
+      "load_plus_warmup_s": 2.73,
+      "thinking_check": {
+        "pinned_setting": {
+          "reasoning_chars": 0,
+          "content_chars": 229,
+          "error": ""
+        }
+      },
+      "capped": [],
+      "reasoning_chars_total": 0,
+      "errors": 5,
+      "server": {
+        "engine": "mlx",
+        "startup_s": 2.1,
+        "slots": 8,
+        "context": 4096,
+        "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+        "model": "qwen3.8-27b"
+      },
+      "server_after": {},
+      "slots": "8",
+      "memory_by_slots": {
+        "1": null,
+        "2": null,
+        "4": null,
+        "8": null
+      }
+    },
+    {
+      "key": "qwen3.6-35b-a3b (4bit)",
+      "tag": "mlx-community/Qwen3.6-35B-A3B-4bit",
+      "fits_gpu": true,
+      "load_plus_warmup_s": 1.85,
+      "thinking_check": {
+        "pinned_setting": {
+          "reasoning_chars": 0,
+          "content_chars": 276,
+          "error": ""
+        }
+      },
+      "capped": [],
+      "reasoning_chars_total": 0,
+      "errors": 4,
+      "server": {
+        "engine": "mlx",
+        "startup_s": 2.1,
+        "slots": 8,
+        "context": 4096,
+        "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+        "model": "qwen3.6-35b-a3b"
+      },
+      "server_after": {},
+      "slots": "8",
+      "memory_by_slots": {
+        "1": null,
+        "2": null,
+        "4": null,
+        "8": null
+      }
+    }
+  ],
+  "quality": [],
+  "models_skipped": [],
+  "total_seconds": 0,
+  "merged_from": [
+    {
+      "variant": "qwen3.5-9b (4bit)",
+      "run_id": "20261130T045744Z_CRC-KKXDGWPW19_09c116f9",
+      "slots": "1",
+      "levels": [
+        1
+      ],
+      "requests": 15,
+      "git_commit": "d77b0df4295ab896953d27abbd5c9cd84a2af5c4",
+      "config_sha256": "09c116f96d17cd70ca6d267fdd2fccc91ef68187d5da98517f7abc535cd9821f",
+      "cli_overrides": {
+        "workloads": [
+          "short_chat",
+          "long_prefill",
+          "coding"
+        ],
+        "concurrency_levels": [
+          1
+        ],
+        "reps": 5,
+        "slots": 1,
+        "models": [
+          "qwen3.5-9b"
+        ]
+      },
+      "complete_run": true
+    },
+    {
+      "variant": "qwen3.5-9b (4bit)",
+      "run_id": "20261130T050054Z_CRC-KKXDGWPW19_09c116f9",
+      "slots": "2",
+      "levels": [
+        2
+      ],
+      "requests": 30,
+      "git_commit": "d77b0df4295ab896953d27abbd5c9cd84a2af5c4",
+      "config_sha256": "09c116f96d17cd70ca6d267fdd2fccc91ef68187d5da98517f7abc535cd9821f",
+      "cli_overrides": {
+        "workloads": [
+          "short_chat",
+          "long_prefill",
+          "coding"
+        ],
+        "concurrency_levels": [
+          2
+        ],
+        "reps": 5,
+        "slots": 2,
+        "models": [
+          "qwen3.5-9b"
+        ]
+      },
+      "complete_run": true
+    },
+    {
+      "variant": "qwen3.5-9b (4bit)",
+      "run_id": "20261130T050357Z_CRC-KKXDGWPW19_09c116f9",
+      "slots": "4",
+      "levels": [
+        4
+      ],
+      "requests": 60,
+      "git_commit": "d77b0df4295ab896953d27abbd5c9cd84a2af5c4",
+      "config_sha256": "09c116f96d17cd70ca6d267fdd2fccc91ef68187d5da98517f7abc535cd9821f",
+      "cli_overrides": {
+        "workloads": [
+          "short_chat",
+          "long_prefill",
+          "coding"
+        ],
+        "concurrency_levels": [
+          4
+        ],
+        "reps": 5,
+        "slots": 4,
+        "models": [
+          "qwen3.5-9b"
+        ]
+      },
+      "complete_run": true
+    },
+    {
+      "variant": "qwen3.5-9b (4bit)",
+      "run_id": "20261130T054329Z_CRC-KKXDGWPW19_09c116f9",
+      "slots": "8",
+      "levels": [
+        8
+      ],
+      "requests": 80,
+      "git_commit": "d77b0df4295ab896953d27abbd5c9cd84a2af5c4",
+      "config_sha256": "09c116f96d17cd70ca6d267fdd2fccc91ef68187d5da98517f7abc535cd9821f",
+      "cli_overrides": {
+        "workloads": [
+          "short_chat",
+          "coding"
+        ],
+        "concurrency_levels": [
+          8
+        ],
+        "reps": 5,
+        "slots": 8,
+        "models": [
+          "qwen3.5-9b"
+        ]
+      },
+      "complete_run": true
+    },
+    {
+      "variant": "qwen3.5-9b (4bit)",
+      "run_id": "20261130T054630Z_CRC-KKXDGWPW19_09c116f9",
+      "slots": "16",
+      "levels": [
+        16
+      ],
+      "requests": 80,
+      "git_commit": "d77b0df4295ab896953d27abbd5c9cd84a2af5c4",
+      "config_sha256": "09c116f96d17cd70ca6d267fdd2fccc91ef68187d5da98517f7abc535cd9821f",
+      "cli_overrides": {
+        "workloads": [
+          "short_chat"
+        ],
+        "concurrency_levels": [
+          16
+        ],
+        "reps": 5,
+        "slots": 16,
+        "models": [
+          "qwen3.5-9b"
+        ]
+      },
+      "complete_run": true
+    },
+    {
+      "variant": "qwen3.8-27b (4bit)",
+      "run_id": "20261130T050735Z_CRC-KKXDGWPW19_09c116f9",
+      "slots": "1",
+      "levels": [
+        1
+      ],
+      "requests": 15,
+      "git_commit": "d77b0df4295ab896953d27abbd5c9cd84a2af5c4",
+      "config_sha256": "09c116f96d17cd70ca6d267fdd2fccc91ef68187d5da98517f7abc535cd9821f",
+      "cli_overrides": {
+        "workloads": [
+          "short_chat",
+          "long_prefill",
+          "coding"
+        ],
+        "concurrency_levels": [
+          1
+        ],
+        "reps": 5,
+        "slots": 1,
+        "models": [
+          "qwen3.8-27b"
+        ]
+      },
+      "complete_run": true
+    },
+    {
+      "variant": "qwen3.8-27b (4bit)",
+      "run_id": "20261130T051541Z_CRC-KKXDGWPW19_09c116f9",
+      "slots": "2",
+      "levels": [
+        2
+      ],
+      "requests": 30,
+      "git_commit": "d77b0df4295ab896953d27abbd5c9cd84a2af5c4",
+      "config_sha256": "09c116f96d17cd70ca6d267fdd2fccc91ef68187d5da98517f7abc535cd9821f",
+      "cli_overrides": {
+        "workloads": [
+          "short_chat",
+          "long_prefill",
+          "coding"
+        ],
+        "concurrency_levels": [
+          2
+        ],
+        "reps": 5,
+        "slots": 2,
+        "models": [
+          "qwen3.8-27b"
+        ]
+      },
+      "complete_run": true
+    },
+    {
+      "variant": "qwen3.8-27b (4bit)",
+      "run_id": "20261130T052455Z_CRC-KKXDGWPW19_09c116f9",
+      "slots": "4",
+      "levels": [
+        4
+      ],
+      "requests": 60,
+      "git_commit": "d77b0df4295ab896953d27abbd5c9cd84a2af5c4",
+      "config_sha256": "09c116f96d17cd70ca6d267fdd2fccc91ef68187d5da98517f7abc535cd9821f",
+      "cli_overrides": {
+        "workloads": [
+          "short_chat",
+          "long_prefill",
+          "coding"
+        ],
+        "concurrency_levels": [
+          4
+        ],
+        "reps": 5,
+        "slots": 4,
+        "models": [
+          "qwen3.8-27b"
+        ]
+      },
+      "complete_run": true
+    },
+    {
+      "variant": "qwen3.8-27b (4bit)",
+      "run_id": "20261130T054945Z_CRC-KKXDGWPW19_09c116f9",
+      "slots": "8",
+      "levels": [
+        8
+      ],
+      "requests": 40,
+      "git_commit": "d77b0df4295ab896953d27abbd5c9cd84a2af5c4",
+      "config_sha256": "09c116f96d17cd70ca6d267fdd2fccc91ef68187d5da98517f7abc535cd9821f",
+      "cli_overrides": {
+        "workloads": [
+          "short_chat"
+        ],
+        "concurrency_levels": [
+          8
+        ],
+        "reps": 5,
+        "slots": 8,
+        "models": [
+          "qwen3.8-27b"
+        ]
+      },
+      "complete_run": true
+    },
+    {
+      "variant": "qwen3.6-35b-a3b (4bit)",
+      "run_id": "20261130T052819Z_CRC-KKXDGWPW19_09c116f9",
+      "slots": "1",
+      "levels": [
+        1
+      ],
+      "requests": 15,
+      "git_commit": "d77b0df4295ab896953d27abbd5c9cd84a2af5c4",
+      "config_sha256": "09c116f96d17cd70ca6d267fdd2fccc91ef68187d5da98517f7abc535cd9821f",
+      "cli_overrides": {
+        "workloads": [
+          "short_chat",
+          "long_prefill",
+          "coding"
+        ],
+        "concurrency_levels": [
+          1
+        ],
+        "reps": 5,
+        "slots": 1,
+        "models": [
+          "qwen3.6-35b-a3b"
+        ]
+      },
+      "complete_run": true
+    },
+    {
+      "variant": "qwen3.6-35b-a3b (4bit)",
+      "run_id": "20261130T052953Z_CRC-KKXDGWPW19_09c116f9",
+      "slots": "2",
+      "levels": [
+        2
+      ],
+      "requests": 30,
+      "git_commit": "d77b0df4295ab896953d27abbd5c9cd84a2af5c4",
+      "config_sha256": "09c116f96d17cd70ca6d267fdd2fccc91ef68187d5da98517f7abc535cd9821f",
+      "cli_overrides": {
+        "workloads": [
+          "short_chat",
+          "long_prefill",
+          "coding"
+        ],
+        "concurrency_levels": [
+          2
+        ],
+        "reps": 5,
+        "slots": 2,
+        "models": [
+          "qwen3.6-35b-a3b"
+        ]
+      },
+      "complete_run": true
+    },
+    {
+      "variant": "qwen3.6-35b-a3b (4bit)",
+      "run_id": "20261130T053146Z_CRC-KKXDGWPW19_09c116f9",
+      "slots": "4",
+      "levels": [
+        4
+      ],
+      "requests": 60,
+      "git_commit": "d77b0df4295ab896953d27abbd5c9cd84a2af5c4",
+      "config_sha256": "09c116f96d17cd70ca6d267fdd2fccc91ef68187d5da98517f7abc535cd9821f",
+      "cli_overrides": {
+        "workloads": [
+          "short_chat",
+          "long_prefill",
+          "coding"
+        ],
+        "concurrency_levels": [
+          4
+        ],
+        "reps": 5,
+        "slots": 4,
+        "models": [
+          "qwen3.6-35b-a3b"
+        ]
+      },
+      "complete_run": true
+    },
+    {
+      "variant": "qwen3.6-35b-a3b (4bit)",
+      "run_id": "20261130T055506Z_CRC-KKXDGWPW19_09c116f9",
+      "slots": "8",
+      "levels": [
+        8
+      ],
+      "requests": 40,
+      "git_commit": "d77b0df4295ab896953d27abbd5c9cd84a2af5c4",
+      "config_sha256": "09c116f96d17cd70ca6d267fdd2fccc91ef68187d5da98517f7abc535cd9821f",
+      "cli_overrides": {
+        "workloads": [
+          "short_chat"
+        ],
+        "concurrency_levels": [
+          8
+        ],
+        "reps": 5,
+        "slots": 8,
+        "models": [
+          "qwen3.6-35b-a3b"
+        ]
+      },
+      "complete_run": true
+    }
+  ]
+}

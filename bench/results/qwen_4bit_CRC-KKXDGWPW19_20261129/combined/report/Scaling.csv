@@ -1,0 +1,37 @@
+prompt_class,metric,concurrent_users,qwen3.5-9b (4bit),qwen3.8-27b (4bit),qwen3.6-35b-a3b (4bit)
+short_chat,Aggregate output tok/s (all users together),1,25.2,9.44,62.91
+short_chat,Aggregate output tok/s (all users together),2,54.55,18.17,97.97
+short_chat,Aggregate output tok/s (all users together),4,108.74,33.42,137.9
+short_chat,Aggregate output tok/s (all users together),8,126.0,36.66,154.82
+short_chat,Aggregate output tok/s (all users together),16,126.52,,
+short_chat,Per-user decode tok/s (median request),1,25.72,9.6,65.33
+short_chat,Per-user decode tok/s (median request),2,28.13,9.32,51.12
+short_chat,Per-user decode tok/s (median request),4,28.08,8.74,35.49
+short_chat,Per-user decode tok/s (median request),8,16.2,5.26,22.44
+short_chat,Per-user decode tok/s (median request),16,13.71,,
+short_chat,p95 time to first token (s),1,0.263,0.567,0.167
+short_chat,p95 time to first token (s),2,0.273,0.975,0.248
+short_chat,p95 time to first token (s),4,0.338,1.156,0.261
+short_chat,p95 time to first token (s),8,0.517,1.721,1.04
+short_chat,p95 time to first token (s),16,0.731,,
+long_context_prefill,Aggregate output tok/s (all users together),1,20.35,6.91,42.38
+long_context_prefill,Aggregate output tok/s (all users together),2,35.59,10.46,58.49
+long_context_prefill,Aggregate output tok/s (all users together),4,48.84,0.0,14.19
+long_context_prefill,Per-user decode tok/s (median request),1,25.36,9.44,61.62
+long_context_prefill,Per-user decode tok/s (median request),2,28.82,8.95,47.82
+long_context_prefill,Per-user decode tok/s (median request),4,26.19,,32.39
+long_context_prefill,p95 time to first token (s),1,2.902,10.063,2.116
+long_context_prefill,p95 time to first token (s),2,5.555,20.657,3.447
+long_context_prefill,p95 time to first token (s),4,11.3,,6.556
+coding,Aggregate output tok/s (all users together),1,25.35,9.37,61.0
+coding,Aggregate output tok/s (all users together),2,54.4,18.0,100.05
+coding,Aggregate output tok/s (all users together),4,107.16,0.0,0.0
+coding,Aggregate output tok/s (all users together),8,115.68,,
+coding,Per-user decode tok/s (median request),1,25.98,9.62,64.87
+coding,Per-user decode tok/s (median request),2,27.66,9.29,51.62
+coding,Per-user decode tok/s (median request),4,28.02,,
+coding,Per-user decode tok/s (median request),8,16.47,,
+coding,p95 time to first token (s),1,0.309,0.772,0.283
+coding,p95 time to first token (s),2,0.348,1.038,0.3
+coding,p95 time to first token (s),4,0.494,,
+coding,p95 time to first token (s),8,0.802,,

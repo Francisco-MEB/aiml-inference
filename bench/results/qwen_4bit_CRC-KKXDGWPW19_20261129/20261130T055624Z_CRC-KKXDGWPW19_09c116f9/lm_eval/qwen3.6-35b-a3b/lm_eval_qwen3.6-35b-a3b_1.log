@@ -1,0 +1,74 @@
+2026-11-30:00:56:58 INFO     [config.evaluate_config:357] Using default fewshot_as_multiturn=True.
+2026-11-30:00:57:08 INFO     [_cli.run:391] Including path: /Users/aiml_club/aiml-inference/bench/lm_eval_tasks
+2026-11-30:00:57:08 INFO     [_cli.run:392] Selected Tasks: ['gpqa_diamond_cot_zeroshot', 'ifeval', 'gsm8k_cot_zeroshot', 'humaneval_chat', 'aime25']
+2026-11-30:00:57:08 INFO     [evaluator:214] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-11-30:00:57:08 WARNING  [evaluator:226] generation_kwargs: {'temperature': 0, 'max_gen_toks': 4096} specified through cli, these settings will update set parameters in yaml tasks. Ensure 'do_sample=True' for non-greedy decoding!
+2026-11-30:00:57:08 INFO     [evaluator:239] Initializing bench-chat-completions model, with arguments: {'model': 'default_model', 'base_url': 'http://127.0.0.1:8100/v1/chat/completions', 'num_concurrent': 32, 'tokenized_requests': False, 'max_retries': 3, 'timeout': 3600}
+2026-11-30:00:57:08 INFO     [models.api_models:176] Using max length 2048 - 1
+2026-11-30:00:57:08 INFO     [models.api_models:197] Using tokenizer None
+Traceback (most recent call last):
+  File "/Users/aiml_club/aiml-inference/bench/harness/lm_eval_bench.py", line 34, in <module>
+    sys.exit(cli_evaluate())
+             ~~~~~~~~~~~~^^
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/lm_eval/__main__.py", line 10, in cli_evaluate
+    parser.execute(args)
+    ~~~~~~~~~~~~~~^^^^^^
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/lm_eval/_cli/harness.py", line 60, in execute
+    args.func(args)
+    ~~~~~~~~~^^^^^^
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/lm_eval/_cli/run.py", line 395, in _execute
+    results = simple_evaluate(
+        model=cfg.model,
+    ...<32 lines>...
+        metadata=cfg.metadata,
+    )
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/lm_eval/utils.py", line 580, in _wrapper
+    return fn(*args, **kwargs)
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/lm_eval/evaluator.py", line 302, in simple_evaluate
+    loaded = task_manager.load(tasks)
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/lm_eval/tasks/manager.py", line 208, in load
+    obj = self._load_spec(spec) if not isinstance(spec, (Task, Group)) else spec  # type:ignore[invalid-argument-type]
+          ~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/lm_eval/tasks/manager.py", line 154, in _load_spec
+    return self._factory.build(
+           ~~~~~~~~~~~~~~~~~~~^
+        entry, overrides=None, registry=self._index
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/lm_eval/tasks/_factory.py", line 61, in build
+    return self._build_task(entry, overrides)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/lm_eval/tasks/_factory.py", line 81, in _build_task
+    obj = ConfigurableTask(config=cfg)
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/lm_eval/api/task.py", line 753, in __init__
+    self.download(self.config.dataset_kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/lm_eval/api/task.py", line 869, in download
+    self.dataset = datasets.load_dataset(
+                   ~~~~~~~~~~~~~~~~~~~~~^
+        path=self.DATASET_PATH,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+        name=self.DATASET_NAME,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+        **dataset_kwargs if dataset_kwargs is not None else {},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/datasets/load.py", line 1667, in load_dataset
+    builder_instance = load_dataset_builder(
+        path=path,
+    ...<10 lines>...
+        **config_kwargs,
+    )
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/datasets/load.py", line 1290, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+        path,
+    ...<5 lines>...
+        cache_dir=cache_dir,
+    )
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/datasets/load.py", line 1176, in dataset_module_factory
+    raise e1 from None
+  File "/Users/aiml_club/aiml-inference/.venv/lib/python3.15/site-packages/datasets/load.py", line 1164, in dataset_module_factory
+    raise DatasetNotFoundError(message) from e
+datasets.exceptions.DatasetNotFoundError: Dataset 'Idavidrein/gpqa' is a gated dataset on the Hub. Visit the dataset page at https://huggingface.co/datasets/Idavidrein/gpqa to ask for access.

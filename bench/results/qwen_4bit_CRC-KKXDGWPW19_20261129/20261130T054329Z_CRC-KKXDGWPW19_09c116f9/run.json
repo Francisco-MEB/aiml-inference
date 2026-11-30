@@ -1,0 +1,85 @@
+{
+  "run_id": "20261130T054329Z_CRC-KKXDGWPW19_09c116f9",
+  "phases": [
+    {
+      "phase": "idle_baseline",
+      "start_unix": 1796017409.259,
+      "end_unix": 1796017419.269,
+      "seconds": 10.0
+    },
+    {
+      "phase": "pull_verify",
+      "start_unix": 1796017419.269,
+      "end_unix": 1796017419.589,
+      "seconds": 0.3
+    },
+    {
+      "phase": "speed:qwen3.5-9b",
+      "start_unix": 1796017419.788,
+      "end_unix": 1796017589.824,
+      "seconds": 170.0
+    }
+  ],
+  "models": [
+    {
+      "key": "qwen3.5-9b",
+      "tag": "mlx-community/Qwen3.5-9B-4bit",
+      "fits_gpu": true,
+      "load_plus_warmup_s": 0.72,
+      "thinking_check": {
+        "pinned_setting": {
+          "reasoning_chars": 0,
+          "content_chars": 291,
+          "error": ""
+        }
+      },
+      "capped": [],
+      "reasoning_chars_total": 0,
+      "errors": 3,
+      "server": {
+        "engine": "mlx",
+        "startup_s": 2.0,
+        "slots": 8,
+        "context": 4096,
+        "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+        "model": "qwen3.5-9b"
+      },
+      "server_after": {}
+    }
+  ],
+  "quality": [],
+  "models_skipped": [],
+  "servers": [
+    {
+      "engine": "mlx",
+      "startup_s": 2.0,
+      "slots": 8,
+      "context": 4096,
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "/Users/aiml_club/aiml-inference/serving/mlx",
+        "--frozen",
+        "mlx_lm.server",
+        "--model",
+        "/Users/aiml_club/aiml-inference/models/mac/mini/models--mlx-community--Qwen3.5-9B-4bit/snapshots/8b2b98c00a6b4d291155e4890773ca8f769aee53",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8100",
+        "--max-tokens",
+        "4096",
+        "--decode-concurrency",
+        "8",
+        "--prompt-concurrency",
+        "8",
+        "--chat-template-args",
+        "{\"enable_thinking\":false}"
+      ],
+      "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+      "model": "qwen3.5-9b"
+    }
+  ],
+  "total_seconds": 181
+}

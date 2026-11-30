@@ -1,0 +1,14 @@
+model,users,workloads,actual_min,run_id,projected_min_stop,projected_min_all,projected_min_cap:10
+qwen3.5-9b,1,short_chat long_prefill coding,3.15,20261130T045744Z_CRC-KKXDGWPW19_09c116f9,,,
+qwen3.5-9b,2,short_chat long_prefill coding,3.07,20261130T050054Z_CRC-KKXDGWPW19_09c116f9,,,
+qwen3.5-9b,4,short_chat long_prefill coding,3.62,20261130T050357Z_CRC-KKXDGWPW19_09c116f9,,,
+qwen3.5-9b,8,short_chat coding,3.02,20261130T054329Z_CRC-KKXDGWPW19_09c116f9,1.93,4.77,4.77
+qwen3.5-9b,16,short_chat,1.92,20261130T054630Z_CRC-KKXDGWPW19_09c116f9,1.97,7.0,7.0
+qwen3.6-35b-a3b,1,short_chat long_prefill coding,1.57,20261130T052819Z_CRC-KKXDGWPW19_09c116f9,,,
+qwen3.6-35b-a3b,2,short_chat long_prefill coding,1.88,20261130T052953Z_CRC-KKXDGWPW19_09c116f9,,,
+qwen3.6-35b-a3b,4,short_chat long_prefill coding,1.23,20261130T053146Z_CRC-KKXDGWPW19_09c116f9,,,
+qwen3.6-35b-a3b,8,short_chat,1.28,20261130T055506Z_CRC-KKXDGWPW19_09c116f9,1.31,1.32,1.32
+qwen3.8-27b,1,short_chat long_prefill coding,8.1,20261130T050735Z_CRC-KKXDGWPW19_09c116f9,,,
+qwen3.8-27b,2,short_chat long_prefill coding,9.23,20261130T051541Z_CRC-KKXDGWPW19_09c116f9,,,
+qwen3.8-27b,4,short_chat long_prefill coding,3.4,20261130T052455Z_CRC-KKXDGWPW19_09c116f9,,,
+qwen3.8-27b,8,short_chat,4.53,20261130T054945Z_CRC-KKXDGWPW19_09c116f9,3.42,3.43,3.43
