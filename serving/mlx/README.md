@@ -23,10 +23,15 @@ uv run python -c "import mlx.core as mx, mlx_lm; print(mlx_lm.__version__, mx.__
 prints the exact command, e.g.
 
 ```sh
-uv run --project serving/mlx --frozen mlx_lm.server --model ~/.cache/huggingface/hub/models--mlx-community--Qwen3-8B-8bit/snapshots/<commit> \
+uv run --project serving/mlx --frozen python serving/mlx/mlx_lm_server.py --model ~/.cache/huggingface/hub/models--mlx-community--Qwen3-8B-8bit/snapshots/<commit> \
   --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 4 --prompt-concurrency 4 \
   --chat-template-args '{"enable_thinking":false}'
 ```
+
+The harness starts `mlx_lm.server` through `mlx_lm_server.py`, which only raises the HTTP
+listen backlog before handing over. Plain `mlx_lm.server` keeps Python's default of 5 queued
+connections, so in a batch of 8 simultaneous users about 2 got `Connection reset by peer`
+(found on Mac Mini 1, 2026-11-29). No inference setting changes.
 
 Requests use the model name `default_model` (what `mlx_lm.server` maps to the model it started
 with) and never carry a `seed`, because a seeded request is served alone, without batching.

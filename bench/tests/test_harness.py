@@ -184,6 +184,31 @@ class ProtocolTest(unittest.TestCase):
         m = dict(protocol.server_args("mlx", 8))
         self.assertEqual((m["--decode-concurrency"], m["--prompt-concurrency"]), ("8", "8"))
 
+    def test_mlx_server_starts_through_the_backlog_launcher(self):
+        # Plain mlx_lm.server listens with Python's default backlog of 5, so a batch of 8
+        # simultaneous users loses ~2 connections ("Connection reset by peer").
+        cfg = plan_cfg("qwen", "mini")
+        argv = engines.command(cfg, cfg["models"][0], 8)
+        launcher = engines.project_dir(cfg) / "mlx_lm_server.py"
+        self.assertTrue(launcher.is_file())
+        self.assertIn(str(launcher), argv)
+        self.assertNotIn("mlx_lm.server", argv)
+        self.assertIn("mlx_lm", " ".join(argv))     # preflight still sees it as a server
+
+    def test_backlog_launcher_raises_the_listen_queue(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "mlx_lm_server", common.REPO / "serving/mlx/mlx_lm_server.py")
+        launcher = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(launcher)            # imports mlx only inside main()
+        from http.server import ThreadingHTTPServer
+        old = ThreadingHTTPServer.request_queue_size
+        try:
+            launcher.raise_backlog()
+            self.assertGreaterEqual(ThreadingHTTPServer.request_queue_size, max(protocol.LEVELS))
+        finally:
+            ThreadingHTTPServer.request_queue_size = old
+
     def test_slots_of_new_and_legacy_runs(self):
         self.assertEqual(common.slots_of({"slots": 16}), "16")
         self.assertEqual(common.slots_of({"server_env_set_by_harness":
