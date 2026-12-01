@@ -69,7 +69,10 @@ def command(cfg, model, slots, context=protocol.CONTEXT_PER_USER):
                 "--served-model-name", request_model(cfg, model),
                 "--host", b.get("host", "127.0.0.1"), "--port", str(b.get("port", 8100)),
                 *fixed, *model.get("server_args", [])]
-    return [*uv, "mlx_lm.server", "--model", model_path(model),
+    # serving/mlx/mlx_lm_server.py: mlx_lm.server with a listen backlog above Python's
+    # default of 5, which reset ~2 of every 8 simultaneous connections.
+    launcher = str(project_dir(cfg) / "mlx_lm_server.py")
+    return [*uv, "python", launcher, "--model", model_path(model),
             "--host", b.get("host", "127.0.0.1"), "--port", str(b.get("port", 8100)),
             "--max-tokens", str(protocol.QUALITY_MAX_GEN_TOKS), *fixed,
             *model.get("server_args", [])]
