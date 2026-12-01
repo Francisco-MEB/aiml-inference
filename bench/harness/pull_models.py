@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Downloads each configured model at its pinned revision into the Hugging Face cache and
-verifies the weights against the pinned sha256 of every file (fill_digests.py writes them).
+"""Downloads each configured model at its pinned revision into the Hugging Face cache (this
+machine's folder under the repo's models/, or HF_HUB_CACHE) and verifies the weights against the
+pinned sha256 of every file (fill_digests.py writes them).
 Writes models.json (what was actually on disk) for env.json.
 
   python3 harness/pull_models.py --config configs/<study>.json [--models k1 k2] [--no-pull]
@@ -21,7 +22,7 @@ HF_HUB_VERSION = "2.4.0"          # same version as serving/vllm/uv.lock
 PROGRESS_EVERY_S = 60             # a progress line in the run's log this often while downloading
 
 
-def pull(m, log=print):
+def pull(m, log=print, root=None):
     cmd = ["uvx", "--from", f"huggingface_hub=={HF_HUB_VERSION}", "hf", "download", m["repo"],
            "--revision", m["revision"]]
     for pat in m.get("download_exclude") or hf.DOWNLOAD_EXCLUDE:
@@ -30,25 +31,29 @@ def pull(m, log=print):
     if m.get("gated") and not (os.environ.get("HF_TOKEN") or os.environ.get(
             "HUGGING_FACE_HUB_TOKEN")):
         log(f"  {m['repo']} is gated: accept its license on huggingface.co and set HF_TOKEN")
+    # hf download writes where the harness reads: models/<machine>/ unless HF_HUB_CACHE is set
+    # (root: another machine's folder, for bench/download_models.py --machine).
+    root = root or hf.cache_root()
+    env = {**os.environ, "HF_HUB_CACHE": str(root)}
     t0 = time.time()
     with tempfile.TemporaryFile(mode="w+") as err:
-        p = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=err, text=True)
+        p = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=err, text=True, env=env)
         while True:
             try:
                 p.wait(timeout=PROGRESS_EVERY_S)
                 break
             except subprocess.TimeoutExpired:
-                log("  " + progress(m, t0))
+                log("  " + progress(m, t0, root))
         if p.returncode != 0:
             err.seek(0)
             raise SystemExit(f"download of {m['repo']} failed: {err.read().strip()[-600:]}")
-    log("  " + progress(m, t0).replace("downloading", "downloaded"))
+    log("  " + progress(m, t0, root).replace("downloading", "downloaded"))
 
 
-def progress(m, t0):
+def progress(m, t0, root=None):
     """One line: how many of the pinned weight files are on disk, in GB, and the rate."""
     files = m.get("weight_files") or {}
-    snap = hf.snapshot_dir(m["repo"], m["revision"])
+    snap = hf.snapshot_dir(m["repo"], m["revision"], root)
     have = [n for n in files if (snap / n).exists()]
     gb = sum(files[n]["size"] or 0 for n in have) / 1e9
     total = sum(f["size"] or 0 for f in files.values()) / 1e9 or m.get("model_blob_gb") or 0

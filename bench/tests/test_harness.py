@@ -75,19 +75,58 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(len(mac["models"]), 3)
 
     def test_build_that_holds_all_three_wins_over_a_higher_precision_one(self):
-        # mlx-community has no bf16 Gemma 26B-A4B: 8-bit keeps all three sizes.
-        p = catalog.plan_study("gemma", catalog.parse_machine("mac:128"))
+        # Without a bf16 Gemma 26B-A4B, 8-bit keeps all three sizes on a 128 GB Mac (default
+        # highest-precision rule, so the family's 4-bit preference is removed here).
+        cat = catalog.load()
+        del cat["families"]["gemma"]["prefer"]
+        for b in cat["families"]["gemma"]["builds"]["mlx"]:
+            if b["format"] == "bf16":
+                del b["models"]["gemma4-26b-a4b"]
+        p = catalog.plan_study("gemma", catalog.parse_machine("mac:128"), cat)
         self.assertEqual(p["build"], "8bit")
         self.assertEqual(len(p["models"]), 3)
+
+    def test_every_assigned_family_is_4bit_on_the_mac_studio(self):
+        # Like-for-like with the GB10 (NVFP4 / W4A16); Gemma gets there through prefer.
+        for fam in ("kimi", "gemma", "qwen", "glm"):
+            p = catalog.plan_study(fam, catalog.parse_machine("studio"))
+            self.assertEqual(p["build"], "4bit", fam)
+            self.assertEqual(len(p["models"]), 3, fam)
+
+    def test_mac_mini_runs_what_fits_in_32_gb(self):
+        kimi = catalog.plan_study("kimi", catalog.parse_machine("mini"))
+        self.assertEqual([m["key"] for m in kimi["models"]], ["moonlight-16b-a3b"])
+        gemma = catalog.plan_study("gemma", catalog.parse_machine("mini"))
+        self.assertEqual((gemma["build"], len(gemma["models"])), ("4bit", 3))
+
+    def test_mac_folder_comes_from_the_model_name(self):
+        self.assertEqual(catalog.mac_models_dir("Mac Studio"), "mac/studio")
+        self.assertEqual(catalog.mac_models_dir("Mac mini"), "mac/mini")
+        self.assertEqual(catalog.mac_models_dir("MacBook Pro"), "mac/macbook-pro")
+        self.assertEqual(catalog.mac_models_dir(""), "mac/unknown")
 
     def test_kimi_passes_trust_remote_code_on_both_engines(self):
         for machine in ("dell", "mac:128"):
             p = catalog.plan_study("kimi", catalog.parse_machine(machine))
             self.assertTrue(all("--trust-remote-code" in m["server_args"] for m in p["models"]))
 
-    def test_dell_gemma_prefers_nvfp4(self):
-        self.assertEqual(catalog.plan_study("gemma", catalog.parse_machine("dell"))["build"],
-                         "nvfp4")
+    def test_moonlight_gets_the_quality_context_on_vllm(self):
+        # Moonlight's config stops at 8,192 tokens; vLLM refuses a longer --max-model-len.
+        p = catalog.plan_study("kimi", catalog.parse_machine("dell"))
+        args = next(m["server_args"] for m in p["models"] if m["key"] == "moonlight-16b-a3b")
+        override = json.loads(args[args.index("--hf-overrides") + 1])
+        self.assertEqual(override["max_position_embeddings"], protocol.QUALITY_CONTEXT)
+
+    def test_dell_gemma_prefers_nvfp4_over_bf16(self):
+        p = catalog.plan_study("gemma", catalog.parse_machine("dell"))
+        self.assertEqual(p["build"], "nvfp4")
+        self.assertEqual([m["key"] for m in p["models"]],
+                         ["gemma4-12b", "gemma4-26b-a4b", "gemma4-31b"])
+        # Without the preference, the highest-precision rule picks BF16 (the 31B fits).
+        cat = catalog.load()
+        del cat["families"]["gemma"]["prefer"]
+        self.assertEqual(catalog.plan_study("gemma", catalog.parse_machine("dell"), cat)["build"],
+                         "bf16")
 
     def test_small_mac_swaps_in_a_model_that_fits_and_raises_precision(self):
         p = catalog.plan_study("qwen", catalog.parse_machine("mac:64"))
@@ -145,6 +184,31 @@ class ProtocolTest(unittest.TestCase):
         m = dict(protocol.server_args("mlx", 8))
         self.assertEqual((m["--decode-concurrency"], m["--prompt-concurrency"]), ("8", "8"))
 
+    def test_mlx_server_starts_through_the_backlog_launcher(self):
+        # Plain mlx_lm.server listens with Python's default backlog of 5, so a batch of 8
+        # simultaneous users loses ~2 connections ("Connection reset by peer").
+        cfg = plan_cfg("qwen", "mini")
+        argv = engines.command(cfg, cfg["models"][0], 8)
+        launcher = engines.project_dir(cfg) / "mlx_lm_server.py"
+        self.assertTrue(launcher.is_file())
+        self.assertIn(str(launcher), argv)
+        self.assertNotIn("mlx_lm.server", argv)
+        self.assertIn("mlx_lm", " ".join(argv))     # preflight still sees it as a server
+
+    def test_backlog_launcher_raises_the_listen_queue(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "mlx_lm_server", common.REPO / "serving/mlx/mlx_lm_server.py")
+        launcher = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(launcher)            # imports mlx only inside main()
+        from http.server import ThreadingHTTPServer
+        old = ThreadingHTTPServer.request_queue_size
+        try:
+            launcher.raise_backlog()
+            self.assertGreaterEqual(ThreadingHTTPServer.request_queue_size, max(protocol.LEVELS))
+        finally:
+            ThreadingHTTPServer.request_queue_size = old
+
     def test_slots_of_new_and_legacy_runs(self):
         self.assertEqual(common.slots_of({"slots": 16}), "16")
         self.assertEqual(common.slots_of({"server_env_set_by_harness":
@@ -153,6 +217,20 @@ class ProtocolTest(unittest.TestCase):
 
 
 class HfTest(unittest.TestCase):
+    def test_cache_root_is_the_machine_folder_under_models_unless_overridden(self):
+        old = os.environ.pop("HF_HUB_CACHE", None)
+        try:
+            for spec, sub in (("dell", "dell"), ("studio", "mac/studio"), ("mini", "mac/mini")):
+                self.assertEqual(hf.cache_root(catalog.parse_machine(spec)),
+                                 common.REPO / "models" / sub)
+            os.environ["HF_HUB_CACHE"] = "/tmp/elsewhere"
+            self.assertEqual(hf.cache_root(catalog.parse_machine("studio")),
+                             pathlib.Path("/tmp/elsewhere"))
+        finally:
+            os.environ.pop("HF_HUB_CACHE", None)
+            if old is not None:
+                os.environ["HF_HUB_CACHE"] = old
+
     def test_mistral_duplicate_weights_count_once(self):
         info = {"siblings": [
             {"rfilename": "consolidated.safetensors", "lfs": {"sha256": "a", "size": 10}},
