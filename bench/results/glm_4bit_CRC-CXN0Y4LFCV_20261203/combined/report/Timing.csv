@@ -1,0 +1,25 @@
+model,users,workloads,actual_min,run_id,projected_min_stop,projected_min_all,projected_min_cap:10
+glm4-9b,1,short_chat long_prefill coding,1.22,20261203T091408Z_CRC-CXN0Y4LFCV_cdc19e0d,,,
+glm4-9b,2,short_chat long_prefill coding,1.33,20261203T091522Z_CRC-CXN0Y4LFCV_cdc19e0d,,,
+glm4-9b,4,short_chat long_prefill coding,1.67,20261203T091642Z_CRC-CXN0Y4LFCV_cdc19e0d,,,
+glm4-9b,8,short_chat long_prefill coding,2.6,20261203T100152Z_CRC-CXN0Y4LFCV_cdc19e0d,2.33,2.33,2.33
+glm4-9b,16,short_chat coding,1.9,20261203T100428Z_CRC-CXN0Y4LFCV_cdc19e0d,1.7,3.63,3.63
+glm4-9b,32,short_chat coding,1.43,20261203T100623Z_CRC-CXN0Y4LFCV_cdc19e0d,,3.85,3.85
+glm4-9b,64,short_chat coding,2.3,20261203T100749Z_CRC-CXN0Y4LFCV_cdc19e0d,,6.99,6.99
+glm4-9b,128,short_chat coding,3.13,20261203T101007Z_CRC-CXN0Y4LFCV_cdc19e0d,,13.27,13.27
+glm4.5-air,1,short_chat long_prefill coding,17.3,20261203T092236Z_CRC-CXN0Y4LFCV_cdc19e0d,,,
+glm4.5-air,2,short_chat long_prefill coding,2.27,20261203T093955Z_CRC-CXN0Y4LFCV_cdc19e0d,,,
+glm4.5-air,4,short_chat long_prefill coding,3.45,20261203T094212Z_CRC-CXN0Y4LFCV_cdc19e0d,,,
+glm4.5-air,8,short_chat coding,2.82,20261203T102751Z_CRC-CXN0Y4LFCV_cdc19e0d,8.2,10.99,10.99
+glm4.5-air,16,short_chat coding,5.0,20261203T103041Z_CRC-CXN0Y4LFCV_cdc19e0d,,15.68,15.68
+glm4.5-air,32,short_chat coding,4.65,20261203T103541Z_CRC-CXN0Y4LFCV_cdc19e0d,,17.23,17.23
+glm4.5-air,64,short_chat coding,4.7,20261203T104020Z_CRC-CXN0Y4LFCV_cdc19e0d,,28.48,28.48
+glm4.5-air,128,coding,3.18,20261203T104503Z_CRC-CXN0Y4LFCV_cdc19e0d,,51.0,44.91
+glm4.7-flash,1,short_chat long_prefill coding,1.13,20261203T091822Z_CRC-CXN0Y4LFCV_cdc19e0d,,,
+glm4.7-flash,2,short_chat long_prefill coding,1.27,20261203T091931Z_CRC-CXN0Y4LFCV_cdc19e0d,,,
+glm4.7-flash,4,short_chat long_prefill coding,1.82,20261203T092047Z_CRC-CXN0Y4LFCV_cdc19e0d,,,
+glm4.7-flash,8,short_chat long_prefill coding,2.88,20261203T101316Z_CRC-CXN0Y4LFCV_cdc19e0d,2.97,2.97,2.97
+glm4.7-flash,16,short_chat coding,2.07,20261203T101609Z_CRC-CXN0Y4LFCV_cdc19e0d,2.34,5.19,5.19
+glm4.7-flash,32,short_chat coding,2.15,20261203T101814Z_CRC-CXN0Y4LFCV_cdc19e0d,,5.89,5.89
+glm4.7-flash,64,short_chat coding,2.92,20261203T102024Z_CRC-CXN0Y4LFCV_cdc19e0d,,11.22,11.22
+glm4.7-flash,128,short_chat coding,4.53,20261203T102319Z_CRC-CXN0Y4LFCV_cdc19e0d,,21.87,21.87

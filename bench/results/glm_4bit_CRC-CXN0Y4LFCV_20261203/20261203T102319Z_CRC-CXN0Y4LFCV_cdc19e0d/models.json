@@ -1,0 +1,20 @@
+[
+  {
+    "key": "glm4.7-flash",
+    "tag": "mlx-community/GLM-4.7-Flash-4bit",
+    "repo": "mlx-community/GLM-4.7-Flash-4bit",
+    "revision": "1454cffb1a21737e162f508e5bc70be9def89276",
+    "pinned_weight_files": 4,
+    "ok": true,
+    "checks": {
+      "model-00001-of-00004.safetensors": true,
+      "model-00002-of-00004.safetensors": true,
+      "model-00003-of-00004.safetensors": true,
+      "model-00004-of-00004.safetensors": true
+    },
+    "missing": [],
+    "size_bytes": 16852441819,
+    "snapshot": "/Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.7-Flash-4bit/snapshots/1454cffb1a21737e162f508e5bc70be9def89276",
+    "rehashed": false
+  }
+]

@@ -1,0 +1,61 @@
+prompt_class,metric,concurrent_users,glm4-9b (4bit),glm4.7-flash (4bit),glm4.5-air (4bit)
+short_chat,Aggregate output tok/s (all users together),1,75.09,92.14,51.77
+short_chat,Aggregate output tok/s (all users together),2,138.44,153.5,76.87
+short_chat,Aggregate output tok/s (all users together),4,228.88,221.02,98.08
+short_chat,Aggregate output tok/s (all users together),8,280.59,298.33,126.39
+short_chat,Aggregate output tok/s (all users together),16,418.9,364.44,136.82
+short_chat,Aggregate output tok/s (all users together),32,695.49,432.86,182.98
+short_chat,Aggregate output tok/s (all users together),64,825.89,597.22,308.75
+short_chat,Aggregate output tok/s (all users together),128,1182.93,765.0,
+short_chat,Per-user decode tok/s (median request),1,76.61,94.4,54.24
+short_chat,Per-user decode tok/s (median request),2,72.19,79.0,39.97
+short_chat,Per-user decode tok/s (median request),4,59.14,56.4,24.74
+short_chat,Per-user decode tok/s (median request),8,35.87,37.99,16.57
+short_chat,Per-user decode tok/s (median request),16,27.78,22.7,8.53
+short_chat,Per-user decode tok/s (median request),32,22.91,13.27,5.84
+short_chat,Per-user decode tok/s (median request),64,13.41,9.49,4.93
+short_chat,Per-user decode tok/s (median request),128,9.75,6.09,
+short_chat,p95 time to first token (s),1,0.083,0.077,0.35
+short_chat,p95 time to first token (s),2,0.138,0.107,0.31
+short_chat,p95 time to first token (s),4,0.134,0.121,0.337
+short_chat,p95 time to first token (s),8,0.178,0.159,0.466
+short_chat,p95 time to first token (s),16,0.261,0.245,0.737
+short_chat,p95 time to first token (s),32,0.418,0.376,1.176
+short_chat,p95 time to first token (s),64,0.728,0.619,2.442
+short_chat,p95 time to first token (s),128,1.316,1.17,
+long_context_prefill,Aggregate output tok/s (all users together),1,56.23,68.32,35.32
+long_context_prefill,Aggregate output tok/s (all users together),2,90.49,90.91,46.89
+long_context_prefill,Aggregate output tok/s (all users together),4,125.39,105.4,55.64
+long_context_prefill,Aggregate output tok/s (all users together),8,144.12,113.94,
+long_context_prefill,Per-user decode tok/s (median request),1,71.33,85.91,48.13
+long_context_prefill,Per-user decode tok/s (median request),2,64.69,60.74,34.49
+long_context_prefill,Per-user decode tok/s (median request),4,53.25,36.84,21.59
+long_context_prefill,Per-user decode tok/s (median request),8,33.41,20.51,
+long_context_prefill,p95 time to first token (s),1,1.108,0.848,2.119
+long_context_prefill,p95 time to first token (s),2,1.742,1.471,3.512
+long_context_prefill,p95 time to first token (s),4,3.453,2.849,6.802
+long_context_prefill,p95 time to first token (s),8,6.717,5.62,
+coding,Aggregate output tok/s (all users together),1,74.38,93.42,51.56
+coding,Aggregate output tok/s (all users together),2,135.96,155.63,80.96
+coding,Aggregate output tok/s (all users together),4,230.18,224.18,112.32
+coding,Aggregate output tok/s (all users together),8,305.37,301.75,146.39
+coding,Aggregate output tok/s (all users together),16,408.83,386.44,155.24
+coding,Aggregate output tok/s (all users together),32,685.14,433.7,197.24
+coding,Aggregate output tok/s (all users together),64,789.2,643.09,477.43
+coding,Aggregate output tok/s (all users together),128,1111.33,784.41,598.56
+coding,Per-user decode tok/s (median request),1,76.55,96.69,54.2
+coding,Per-user decode tok/s (median request),2,71.55,80.67,42.58
+coding,Per-user decode tok/s (median request),4,60.29,57.52,29.39
+coding,Per-user decode tok/s (median request),8,40.52,39.13,19.83
+coding,Per-user decode tok/s (median request),16,27.63,25.01,10.1
+coding,Per-user decode tok/s (median request),32,22.91,13.84,6.43
+coding,Per-user decode tok/s (median request),64,13.27,10.31,8.16
+coding,Per-user decode tok/s (median request),128,9.63,6.37,5.24
+coding,p95 time to first token (s),1,0.128,0.115,0.266
+coding,p95 time to first token (s),2,0.231,0.171,0.41
+coding,p95 time to first token (s),4,0.279,0.256,0.541
+coding,p95 time to first token (s),8,0.519,0.404,0.735
+coding,p95 time to first token (s),16,0.464,0.329,1.076
+coding,p95 time to first token (s),32,0.817,0.578,1.888
+coding,p95 time to first token (s),64,1.556,1.007,3.087
+coding,p95 time to first token (s),128,3.021,1.959,5.968

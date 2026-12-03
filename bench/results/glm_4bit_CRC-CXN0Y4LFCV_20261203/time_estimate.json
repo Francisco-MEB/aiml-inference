@@ -1,0 +1,408 @@
+{
+  "source": "this machine's calibration runs",
+  "high_factor": 2.0,
+  "modes": {
+    "stop": {
+      "total_s": 1052,
+      "models": {
+        "glm4-9b": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 139.59284945003068
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "coding"
+              ],
+              "seconds": 101.96708106885977
+            }
+          ],
+          "stops_after": {
+            "long_prefill": 8,
+            "short_chat": 16,
+            "coding": 16
+          },
+          "unknown": false,
+          "seconds": 241.55993051889044
+        },
+        "glm4.7-flash": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 178.1203930171905
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "coding"
+              ],
+              "seconds": 140.22955335688312
+            }
+          ],
+          "stops_after": {
+            "long_prefill": 8,
+            "short_chat": 16,
+            "coding": 16
+          },
+          "unknown": false,
+          "seconds": 318.3499463740736
+        },
+        "glm4.5-air": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "coding"
+              ],
+              "seconds": 492.2805320586388
+            }
+          ],
+          "stops_after": {
+            "long_prefill": 4,
+            "short_chat": 8,
+            "coding": 8
+          },
+          "unknown": false,
+          "seconds": 492.2805320586388
+        }
+      }
+    },
+    "all": {
+      "total_s": 12035,
+      "models": {
+        "glm4-9b": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 139.59284945003068
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 218.0694736250056
+            },
+            {
+              "users": 32,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 231.06287994639334
+            },
+            {
+              "users": 64,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 419.406777966333
+            },
+            {
+              "users": 128,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 796.0945740062126
+            }
+          ],
+          "stops_after": {},
+          "unknown": false,
+          "seconds": 1804.2265549939752
+        },
+        "glm4.7-flash": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 178.1203930171905
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 311.3224236894166
+            },
+            {
+              "users": 32,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 353.40697104239376
+            },
+            {
+              "users": 64,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 673.0918446557364
+            },
+            {
+              "users": 128,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 1312.4615918824215
+            }
+          ],
+          "stops_after": {},
+          "unknown": false,
+          "seconds": 2828.403224287159
+        },
+        "glm4.5-air": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 659.2052212685423
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 940.6536842763501
+            },
+            {
+              "users": 32,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 1033.5701345310624
+            },
+            {
+              "users": 64,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 1709.0464457498008
+            },
+            {
+              "users": 128,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 3059.999068187278
+            }
+          ],
+          "stops_after": {},
+          "unknown": false,
+          "seconds": 7402.474554013033
+        }
+      }
+    },
+    "cap:10": {
+      "total_s": 11670,
+      "models": {
+        "glm4-9b": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 139.59284945003068
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 218.0694736250056
+            },
+            {
+              "users": 32,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 231.06287994639334
+            },
+            {
+              "users": 64,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 419.406777966333
+            },
+            {
+              "users": 128,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 796.0945740062126
+            }
+          ],
+          "stops_after": {},
+          "unknown": false,
+          "seconds": 1804.2265549939752
+        },
+        "glm4.7-flash": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 178.1203930171905
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 311.3224236894166
+            },
+            {
+              "users": 32,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 353.40697104239376
+            },
+            {
+              "users": 64,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 673.0918446557364
+            },
+            {
+              "users": 128,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 1312.4615918824215
+            }
+          ],
+          "stops_after": {},
+          "unknown": false,
+          "seconds": 2828.403224287159
+        },
+        "glm4.5-air": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 659.2052212685423
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 940.6536842763501
+            },
+            {
+              "users": 32,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 1033.5701345310624
+            },
+            {
+              "users": 64,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 1709.0464457498008
+            },
+            {
+              "users": 128,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 2694.587389488293
+            }
+          ],
+          "stops_after": {},
+          "unknown": false,
+          "seconds": 7037.062875314048
+        }
+      }
+    }
+  }
+}

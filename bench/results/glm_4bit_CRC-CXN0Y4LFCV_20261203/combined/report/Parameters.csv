@@ -1,0 +1,95 @@
+section,parameter,value,note
+Protocol,version,aiml-bench/2.0,bench/benchmark-protocol.md; results line up only within the same version
+Protocol,study,glm_4bit_CRC-CXN0Y4LFCV_20261203,"Small model differs by engine: GLM 4.6V Flash (served text-only) on vLLM, which has a 4-bit build like the rest of the Dell study; GLM 4 9B on MLX, because mlx-lm cannot load GLM 4.6V (it needs mlx-vlm) and GLM 4 9B has no 4-bit build for vLLM. No vendor 4-bit GLM fits one GB10; the Dell study uses community W4A16 builds (cyankiwi), recorded as a deviation."
+Protocol,member,Brandon Martinez (bmarti32),
+Protocol,machine,CRC-CXN0Y4LFCV,"Mac17,14 Apple M5 Max, 128 GiB unified"
+Protocol,QUANTIZATION (study build format),4bit,compare studies with different quantizations only with this in mind; publisher mlx-community
+Run,run_id,combined,
+Run,timestamp_utc,2026-12-03T09:14:20+00:00,
+Run,total run time (min),0.0,
+Run,git_commit,a48df2131088024276acdab3f25da210f489217a,"branch main, uncommitted changes: False"
+Run,config file,bench/configs/glm_4bit_CRC-CXN0Y4LFCV_20261203.json,
+Run,config_sha256,cdc19e0d92d9946c547b7d0ad58789c01f335305ca8846ec0abefda616a306e6,hash of the pinned config before overrides
+Run,command-line overrides,see merged_from: one entry per source run,anything listed here differs from the pinned config
+Run,models run,glm4-9b (4bit) glm4.7-flash (4bit) glm4.5-air (4bit),
+Run,other GPU processes at start,none,
+Server,engine,mlx,
+Server,parallel slots (= users),varies by run: see merged_from (protocol studies use slots equal to the number of simultaneous users at each level),server restarted per level
+Server,glm4-9b speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.1 s
+Server,glm4-9b speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4-9B-0414-4bit/snapshots/fecf35efe04b11a7e11ae434bf30693ac4c38e2c --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 1 --prompt-concurrency 1 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4-9b speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.0 s
+Server,glm4-9b speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4-9B-0414-4bit/snapshots/fecf35efe04b11a7e11ae434bf30693ac4c38e2c --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 2 --prompt-concurrency 2 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4-9b speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.1 s
+Server,glm4-9b speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4-9B-0414-4bit/snapshots/fecf35efe04b11a7e11ae434bf30693ac4c38e2c --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 4 --prompt-concurrency 4 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4-9b speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.1 s
+Server,glm4-9b speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4-9B-0414-4bit/snapshots/fecf35efe04b11a7e11ae434bf30693ac4c38e2c --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 8 --prompt-concurrency 8 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4-9b speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.1 s
+Server,glm4-9b speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4-9B-0414-4bit/snapshots/fecf35efe04b11a7e11ae434bf30693ac4c38e2c --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 16 --prompt-concurrency 16 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4-9b speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.1 s
+Server,glm4-9b speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4-9B-0414-4bit/snapshots/fecf35efe04b11a7e11ae434bf30693ac4c38e2c --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 32 --prompt-concurrency 32 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4-9b speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.1 s
+Server,glm4-9b speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4-9B-0414-4bit/snapshots/fecf35efe04b11a7e11ae434bf30693ac4c38e2c --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 64 --prompt-concurrency 64 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4-9b speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.1 s
+Server,glm4-9b speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4-9B-0414-4bit/snapshots/fecf35efe04b11a7e11ae434bf30693ac4c38e2c --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 128 --prompt-concurrency 128 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.7-flash speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.1 s
+Server,glm4.7-flash speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.7-Flash-4bit/snapshots/1454cffb1a21737e162f508e5bc70be9def89276 --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 1 --prompt-concurrency 1 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.7-flash speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.1 s
+Server,glm4.7-flash speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.7-Flash-4bit/snapshots/1454cffb1a21737e162f508e5bc70be9def89276 --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 2 --prompt-concurrency 2 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.7-flash speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.1 s
+Server,glm4.7-flash speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.7-Flash-4bit/snapshots/1454cffb1a21737e162f508e5bc70be9def89276 --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 4 --prompt-concurrency 4 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.7-flash speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.2 s
+Server,glm4.7-flash speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.7-Flash-4bit/snapshots/1454cffb1a21737e162f508e5bc70be9def89276 --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 8 --prompt-concurrency 8 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.7-flash speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.1 s
+Server,glm4.7-flash speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.7-Flash-4bit/snapshots/1454cffb1a21737e162f508e5bc70be9def89276 --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 16 --prompt-concurrency 16 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.7-flash speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.1 s
+Server,glm4.7-flash speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.7-Flash-4bit/snapshots/1454cffb1a21737e162f508e5bc70be9def89276 --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 32 --prompt-concurrency 32 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.7-flash speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.1 s
+Server,glm4.7-flash speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.7-Flash-4bit/snapshots/1454cffb1a21737e162f508e5bc70be9def89276 --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 64 --prompt-concurrency 64 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.7-flash speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.1 s
+Server,glm4.7-flash speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.7-Flash-4bit/snapshots/1454cffb1a21737e162f508e5bc70be9def89276 --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 128 --prompt-concurrency 128 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.5-air speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.0 s
+Server,glm4.5-air speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.5-Air-4bit/snapshots/60837794f3caafc4682dd1a9188a82c55a9100ef --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 1 --prompt-concurrency 1 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.5-air speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.0 s
+Server,glm4.5-air speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.5-Air-4bit/snapshots/60837794f3caafc4682dd1a9188a82c55a9100ef --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 2 --prompt-concurrency 2 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.5-air speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.0 s
+Server,glm4.5-air speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.5-Air-4bit/snapshots/60837794f3caafc4682dd1a9188a82c55a9100ef --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 4 --prompt-concurrency 4 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.5-air speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.0 s
+Server,glm4.5-air speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.5-Air-4bit/snapshots/60837794f3caafc4682dd1a9188a82c55a9100ef --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 8 --prompt-concurrency 8 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.5-air speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.0 s
+Server,glm4.5-air speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.5-Air-4bit/snapshots/60837794f3caafc4682dd1a9188a82c55a9100ef --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 16 --prompt-concurrency 16 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.5-air speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.0 s
+Server,glm4.5-air speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.5-Air-4bit/snapshots/60837794f3caafc4682dd1a9188a82c55a9100ef --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 32 --prompt-concurrency 32 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.5-air speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.0 s
+Server,glm4.5-air speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.5-Air-4bit/snapshots/60837794f3caafc4682dd1a9188a82c55a9100ef --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 64 --prompt-concurrency 64 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Server,glm4.5-air speed: version,"mlx-lm 0.32.2, mlx 0.32.4",ready in 2.0 s
+Server,glm4.5-air speed: command,"uv run --project /Users/aiml_club/aiml-inference/serving/mlx --frozen python /Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py --model /Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.5-Air-4bit/snapshots/60837794f3caafc4682dd1a9188a82c55a9100ef --host 127.0.0.1 --port 8100 --max-tokens 4096 --decode-concurrency 128 --prompt-concurrency 128 --chat-template-args {""enable_thinking"":false}",every server flag; the rest are engine defaults
+Request,temperature,0,
+Request,max_tokens,256,
+Request,thinking,off,
+Request,cache_busting,each request's user message starts with a deterministic 8-hex nonce so the server's prompt cache cannot skip prefill,
+Request,timeout_s,1800,
+Sweep,concurrency_levels,1 2 4 8 16 32 64 128,
+Sweep,reps,5,batches per level; a batch is N simultaneous requests
+Sweep,warmup_max_tokens,16,warm-up is discarded
+Sweep,warmup_all_slots,True,one discarded batch at the highest level
+Sweep,order,"per model: load, warm-up, each prompt x each level x reps, unload",
+Prompts,file,prompts/prompts_v1.jsonl,
+Prompts,sha256,5c7772860192c2ae65e360358407585aca613810ddfa05687ff67b5b7a8e199d,
+Thresholds,pinned rule,"p95 TTFT <= 2.0 s and median per-request decode >= 10.0 tok/s, 0 errors",
+Thresholds,scenario: interactive,"p95 TTFT <= 2.0 s, decode >= 10.0 tok/s",
+Thresholds,scenario: relaxed,"p95 TTFT <= 5.0 s, decode >= 5.0 tok/s",
+Thresholds,scenario: strict,"p95 TTFT <= 1.0 s, decode >= 20.0 tok/s",
+Thresholds,decode statistics reported,"median, mean, p05, min",p05 = the slowest 5% of requests are below this
+Thresholds,capacity definition,"highest tested level that passes, with every lower level passing too",
+Quantization,all models,4bit,
+Model,mlx-community/GLM-4-9B-0414-4bit,revision fecf35efe04b11a7e11ae434bf30693ac4c38e2c,1 weight files verified against pinned sha256: True (rehashed: False)
+Model,mlx-community/GLM-4.7-Flash-4bit,revision 1454cffb1a21737e162f508e5bc70be9def89276,4 weight files verified against pinned sha256: True (rehashed: False)
+Model,mlx-community/GLM-4.5-Air-4bit,revision 60837794f3caafc4682dd1a9188a82c55a9100ef,12 weight files verified against pinned sha256: True (rehashed: False)
+Thinking check,mlx-community/GLM-4-9B-0414-4bit: pinned_setting,"reasoning chars 0, answer chars 277",discarded 64-token probe; reasoning chars > 0 means thinking was on
+Thinking check,mlx-community/GLM-4.7-Flash-4bit: pinned_setting,"reasoning chars 0, answer chars 276",discarded 64-token probe; reasoning chars > 0 means thinking was on
+Thinking check,mlx-community/GLM-4.5-Air-4bit: pinned_setting,"reasoning chars 0, answer chars 297",discarded 64-token probe; reasoning chars > 0 means thinking was on
+Power,source,"nvidia-smi power.draw on NVIDIA (GPU only; unified memory and CPU are not included, so use the wall meter for system power). Not recorded on Macs in 2.0.",
+Power,interval_s,1,
+Power,idle GPU power (W),,mean over the idle baseline before loading
+Power,wall meter,not provided,wall_meter_w column is empty until --wall-csv is given
+Quality,output-quality evaluation,not run,speed and capacity only

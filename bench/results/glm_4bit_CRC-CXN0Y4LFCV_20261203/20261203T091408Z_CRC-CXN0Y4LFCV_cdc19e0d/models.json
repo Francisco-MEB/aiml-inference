@@ -1,0 +1,17 @@
+[
+  {
+    "key": "glm4-9b",
+    "tag": "mlx-community/GLM-4-9B-0414-4bit",
+    "repo": "mlx-community/GLM-4-9B-0414-4bit",
+    "revision": "fecf35efe04b11a7e11ae434bf30693ac4c38e2c",
+    "pinned_weight_files": 1,
+    "ok": true,
+    "checks": {
+      "model.safetensors": true
+    },
+    "missing": [],
+    "size_bytes": 5288984411,
+    "snapshot": "/Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4-9B-0414-4bit/snapshots/fecf35efe04b11a7e11ae434bf30693ac4c38e2c",
+    "rehashed": true
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "problems": [],
+  "info": {
+    "busy_foreign_processes": [],
+    "foreign_inference_servers": [],
+    "ollama_11434_loaded": null,
+    "mem_total_gib": 128.0,
+    "mem_available_gib": 113.3,
+    "loadavg": [
+      2.33251953125,
+      2.0927734375,
+      1.9638671875
+    ],
+    "foreign_cpu_pct_now": 12.2,
+    "who": [
+      "splayfor         console      Nov 12 12:03 ",
+      "aiml_club        ttys000      Dec  3 03:48 (10.17.151.122)",
+      "aiml_club        ttys001      Nov 30 15:31 ",
+      "aiml_club        ttys002      Dec  3 03:51 (10.17.151.122)"
+    ]
+  }
+}
