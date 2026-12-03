@@ -1,0 +1,86 @@
+{
+  "run_id": "20261203T093955Z_CRC-CXN0Y4LFCV_cdc19e0d",
+  "phases": [
+    {
+      "phase": "idle_baseline",
+      "start_unix": 1796290795.682,
+      "end_unix": 1796290805.689,
+      "seconds": 10.0
+    },
+    {
+      "phase": "pull_verify",
+      "start_unix": 1796290805.689,
+      "end_unix": 1796290805.97,
+      "seconds": 0.3
+    },
+    {
+      "phase": "speed:glm4.5-air",
+      "start_unix": 1796290806.156,
+      "end_unix": 1796290931.945,
+      "seconds": 125.8
+    }
+  ],
+  "models": [
+    {
+      "key": "glm4.5-air",
+      "tag": "mlx-community/GLM-4.5-Air-4bit",
+      "fits_gpu": true,
+      "load_plus_warmup_s": 1.14,
+      "thinking_check": {
+        "pinned_setting": {
+          "reasoning_chars": 0,
+          "content_chars": 284,
+          "error": ""
+        }
+      },
+      "capped": [],
+      "reasoning_chars_total": 0,
+      "errors": 0,
+      "server": {
+        "engine": "mlx",
+        "startup_s": 2.0,
+        "slots": 2,
+        "context": 4096,
+        "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+        "model": "glm4.5-air"
+      },
+      "server_after": {}
+    }
+  ],
+  "quality": [],
+  "models_skipped": [],
+  "servers": [
+    {
+      "engine": "mlx",
+      "startup_s": 2.0,
+      "slots": 2,
+      "context": 4096,
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "/Users/aiml_club/aiml-inference/serving/mlx",
+        "--frozen",
+        "python",
+        "/Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py",
+        "--model",
+        "/Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.5-Air-4bit/snapshots/60837794f3caafc4682dd1a9188a82c55a9100ef",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8100",
+        "--max-tokens",
+        "4096",
+        "--decode-concurrency",
+        "2",
+        "--prompt-concurrency",
+        "2",
+        "--chat-template-args",
+        "{\"enable_thinking\":false}"
+      ],
+      "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+      "model": "glm4.5-air"
+    }
+  ],
+  "total_seconds": 136
+}

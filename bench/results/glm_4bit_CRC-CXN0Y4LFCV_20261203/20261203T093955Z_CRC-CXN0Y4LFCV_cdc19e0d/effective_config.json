@@ -1,0 +1,190 @@
+{
+  "protocol": "aiml-bench/2.0",
+  "study": {
+    "id": "glm_4bit_CRC-CXN0Y4LFCV_20261203",
+    "member": "Brandon Martinez (bmarti32)",
+    "machine": "CRC-CXN0Y4LFCV",
+    "hardware": "Mac17,14 Apple M5 Max, 128 GiB unified",
+    "family": "glm",
+    "notes": "Small model differs by engine: GLM 4.6V Flash (served text-only) on vLLM, which has a 4-bit build like the rest of the Dell study; GLM 4 9B on MLX, because mlx-lm cannot load GLM 4.6V (it needs mlx-vlm) and GLM 4 9B has no 4-bit build for vLLM. No vendor 4-bit GLM fits one GB10; the Dell study uses community W4A16 builds (cyankiwi), recorded as a deviation.",
+    "left_out": [
+      {
+        "key": "glm4.6v-flash",
+        "reason": "no mlx build in the catalog"
+      }
+    ]
+  },
+  "quantization": "4bit",
+  "backend": {
+    "type": "mlx",
+    "host": "127.0.0.1",
+    "port": 8100
+  },
+  "server": {
+    "vllm_project": "serving/vllm",
+    "mlx_project": "serving/mlx",
+    "startup_timeout_s": 1800
+  },
+  "models": [
+    {
+      "key": "glm4.5-air",
+      "label": "GLM 4.5 Air 106B A12B",
+      "size_class": "large",
+      "arch": "moe",
+      "params_b": 106.0,
+      "active_params_b": 12.0,
+      "tag": "mlx-community/GLM-4.5-Air-4bit",
+      "repo": "mlx-community/GLM-4.5-Air-4bit",
+      "revision": "60837794f3caafc4682dd1a9188a82c55a9100ef",
+      "quantization": "4bit",
+      "weight_format": "mlx-affine",
+      "bits_per_weight": 4.54,
+      "model_blob_gb": 60.14,
+      "gated": false,
+      "download_exclude": [
+        "*/*"
+      ],
+      "server_args": [],
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "extra_body": {},
+      "thinking_off": "enable_thinking=false",
+      "thinking_cannot_disable": false,
+      "weight_files": {
+        "model-00001-of-00012.safetensors": {
+          "sha256": "9895d5d92beed9f64db08c3461ea588180a962d8aad402a6109d573b626982f4",
+          "size": 5331697805
+        },
+        "model-00002-of-00012.safetensors": {
+          "sha256": "475c7941dc21f11a13937342e359aef4abca69a66e21560a7d4ed7cd3ce2a507",
+          "size": 5271522674
+        },
+        "model-00003-of-00012.safetensors": {
+          "sha256": "cc738280c36bcb95615e1007200d0faaf8c23e88f589356121692e7b5395fc9a",
+          "size": 5271522775
+        },
+        "model-00004-of-00012.safetensors": {
+          "sha256": "40a48aa5835e5ae3f3abeb8da97c158e784d1617a9b0f13a60acb0eda0fde95e",
+          "size": 5271522792
+        },
+        "model-00005-of-00012.safetensors": {
+          "sha256": "97c9307ebe03217735cdce7d1d02eb72a08361656df31248345bc69ffccd1083",
+          "size": 5271522806
+        },
+        "model-00006-of-00012.safetensors": {
+          "sha256": "c567799cab1bebcfaf1a1e5889e21519a14d5b09966f558836514cf6914d6351",
+          "size": 5271522810
+        },
+        "model-00007-of-00012.safetensors": {
+          "sha256": "ae49f0f72200f1e2989e88c1c6d9d70d80a4b16d624f22c8b02f117bb6351009",
+          "size": 5271522830
+        },
+        "model-00008-of-00012.safetensors": {
+          "sha256": "5d2e118f0d5867a190786c2f644f05d190dd304cc19e8add41f22cf0ad4ba241",
+          "size": 5271522756
+        },
+        "model-00009-of-00012.safetensors": {
+          "sha256": "9899ab7689274744f3a7b891ef2e924e337b4c03e4d5982cfbbe7dac60ac8ef8",
+          "size": 5271522778
+        },
+        "model-00010-of-00012.safetensors": {
+          "sha256": "1b3a92bb33136118105d37705c1e39f55af20e39f0075cd7954a8222471c31ef",
+          "size": 5271522820
+        },
+        "model-00011-of-00012.safetensors": {
+          "sha256": "d5318815f406f728d1ca3dee2ab6e1a5e01d40fa3af8734e5566be2ded729fb0",
+          "size": 5271522794
+        },
+        "model-00012-of-00012.safetensors": {
+          "sha256": "87d5921e77c0c6fd6e0516008b23f6ae6de25afc9ca6aea9cfbc7fe861a04e5b",
+          "size": 2093100704
+        }
+      }
+    }
+  ],
+  "request": {
+    "temperature": 0,
+    "max_tokens": 256,
+    "thinking": "off",
+    "cache_busting": "each request's user message starts with a deterministic 8-hex nonce so the server's prompt cache cannot skip prefill",
+    "timeout_s": 1800
+  },
+  "sweep": {
+    "concurrency_levels": [
+      2
+    ],
+    "reps": 5,
+    "reps_from_32_users": 3,
+    "warmup_max_tokens": 16,
+    "warmup_all_slots": true,
+    "idle_baseline_s": 10
+  },
+  "thresholds": {
+    "p95_ttft_s_max": 2.0,
+    "decode_tps_min": 10.0,
+    "decode_stat": "median",
+    "decode_stats": [
+      "median",
+      "mean",
+      "p05",
+      "min"
+    ],
+    "scenarios": [
+      {
+        "name": "interactive",
+        "p95_ttft_s_max": 2.0,
+        "decode_tps_min": 10.0
+      },
+      {
+        "name": "relaxed",
+        "p95_ttft_s_max": 5.0,
+        "decode_tps_min": 5.0
+      },
+      {
+        "name": "strict",
+        "p95_ttft_s_max": 1.0,
+        "decode_tps_min": 20.0
+      }
+    ]
+  },
+  "run": {
+    "time_budget_hours": 24
+  },
+  "prompts": {
+    "path": "prompts/prompts_v1.jsonl",
+    "sha256": "5c7772860192c2ae65e360358407585aca613810ddfa05687ff67b5b7a8e199d"
+  },
+  "power": {
+    "interval_s": 1,
+    "source": "nvidia-smi power.draw on NVIDIA (GPU only; unified memory and CPU are not included, so use the wall meter for system power). Not recorded on Macs in 2.0."
+  },
+  "quality": {
+    "enabled": true,
+    "tasks": [
+      "mmlu_pro",
+      "gpqa_diamond_cot_zeroshot",
+      "ifeval",
+      "gsm8k_cot_zeroshot",
+      "humaneval_chat",
+      "aime25"
+    ],
+    "limits": {
+      "mmlu_pro": 100
+    },
+    "gated_tasks": [
+      "gpqa_diamond_cot_zeroshot"
+    ],
+    "code_exec_tasks": [
+      "humaneval_chat"
+    ],
+    "allow_code_execution": true,
+    "num_concurrent": 32,
+    "slots": 32,
+    "context": 16384,
+    "max_gen_toks": 4096,
+    "include_path": "lm_eval_tasks",
+    "gen_kwargs": "temperature=0"
+  },
+  "quantization_publisher": "mlx-community"
+}

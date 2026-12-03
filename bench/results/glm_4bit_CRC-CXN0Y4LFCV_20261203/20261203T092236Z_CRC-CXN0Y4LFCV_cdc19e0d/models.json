@@ -1,0 +1,28 @@
+[
+  {
+    "key": "glm4.5-air",
+    "tag": "mlx-community/GLM-4.5-Air-4bit",
+    "repo": "mlx-community/GLM-4.5-Air-4bit",
+    "revision": "60837794f3caafc4682dd1a9188a82c55a9100ef",
+    "pinned_weight_files": 12,
+    "ok": true,
+    "checks": {
+      "model-00001-of-00012.safetensors": true,
+      "model-00002-of-00012.safetensors": true,
+      "model-00003-of-00012.safetensors": true,
+      "model-00004-of-00012.safetensors": true,
+      "model-00005-of-00012.safetensors": true,
+      "model-00006-of-00012.safetensors": true,
+      "model-00007-of-00012.safetensors": true,
+      "model-00008-of-00012.safetensors": true,
+      "model-00009-of-00012.safetensors": true,
+      "model-00010-of-00012.safetensors": true,
+      "model-00011-of-00012.safetensors": true,
+      "model-00012-of-00012.safetensors": true
+    },
+    "missing": [],
+    "size_bytes": 60140026344,
+    "snapshot": "/Users/aiml_club/aiml-inference/models/mac/studio/models--mlx-community--GLM-4.5-Air-4bit/snapshots/60837794f3caafc4682dd1a9188a82c55a9100ef",
+    "rehashed": true
+  }
+]
