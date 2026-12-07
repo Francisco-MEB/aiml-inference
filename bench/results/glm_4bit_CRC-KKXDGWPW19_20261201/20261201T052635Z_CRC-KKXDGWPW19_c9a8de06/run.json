@@ -1,0 +1,86 @@
+{
+  "run_id": "20261201T052635Z_CRC-KKXDGWPW19_c9a8de06",
+  "phases": [
+    {
+      "phase": "idle_baseline",
+      "start_unix": 1796102795.827,
+      "end_unix": 1796102805.837,
+      "seconds": 10.0
+    },
+    {
+      "phase": "pull_verify",
+      "start_unix": 1796102805.837,
+      "end_unix": 1796102806.199,
+      "seconds": 0.4
+    },
+    {
+      "phase": "speed:glm4-9b",
+      "start_unix": 1796102806.455,
+      "end_unix": 1796103025.145,
+      "seconds": 218.7
+    }
+  ],
+  "models": [
+    {
+      "key": "glm4-9b",
+      "tag": "mlx-community/GLM-4-9B-0414-4bit",
+      "fits_gpu": true,
+      "load_plus_warmup_s": 0.74,
+      "thinking_check": {
+        "pinned_setting": {
+          "reasoning_chars": 0,
+          "content_chars": 277,
+          "error": ""
+        }
+      },
+      "capped": [],
+      "reasoning_chars_total": 0,
+      "errors": 0,
+      "server": {
+        "engine": "mlx",
+        "startup_s": 2.1,
+        "slots": 4,
+        "context": 4096,
+        "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+        "model": "glm4-9b"
+      },
+      "server_after": {}
+    }
+  ],
+  "quality": [],
+  "models_skipped": [],
+  "servers": [
+    {
+      "engine": "mlx",
+      "startup_s": 2.1,
+      "slots": 4,
+      "context": 4096,
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "/Users/aiml_club/aiml-inference/serving/mlx",
+        "--frozen",
+        "python",
+        "/Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py",
+        "--model",
+        "/Users/aiml_club/aiml-inference/models/mac/mini/models--mlx-community--GLM-4-9B-0414-4bit/snapshots/fecf35efe04b11a7e11ae434bf30693ac4c38e2c",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8100",
+        "--max-tokens",
+        "4096",
+        "--decode-concurrency",
+        "4",
+        "--prompt-concurrency",
+        "4",
+        "--chat-template-args",
+        "{\"enable_thinking\":false}"
+      ],
+      "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+      "model": "glm4-9b"
+    }
+  ],
+  "total_seconds": 229
+}

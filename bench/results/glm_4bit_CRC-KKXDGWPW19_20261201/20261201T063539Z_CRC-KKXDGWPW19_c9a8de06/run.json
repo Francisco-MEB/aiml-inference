@@ -1,0 +1,135 @@
+{
+  "run_id": "20261201T063539Z_CRC-KKXDGWPW19_c9a8de06",
+  "phases": [
+    {
+      "phase": "idle_baseline",
+      "start_unix": 1796106939.923,
+      "end_unix": 1796106949.933,
+      "seconds": 10.0
+    },
+    {
+      "phase": "pull_verify",
+      "start_unix": 1796106949.933,
+      "end_unix": 1796106950.3,
+      "seconds": 0.4
+    },
+    {
+      "phase": "quality:glm4.7-flash",
+      "start_unix": 1796106950.551,
+      "end_unix": 1796106988.23,
+      "seconds": 37.7
+    }
+  ],
+  "models": [],
+  "quality": [
+    {
+      "model_key": "glm4.7-flash",
+      "model_tag": "mlx-community/GLM-4.7-Flash-4bit",
+      "limit": null,
+      "limits": {
+        "mmlu_pro": 100
+      },
+      "tasks_requested": [
+        "mmlu_pro",
+        "gpqa_diamond_cot_zeroshot",
+        "ifeval",
+        "gsm8k_cot_zeroshot",
+        "humaneval_chat",
+        "aime25"
+      ],
+      "tasks_skipped": [],
+      "gen_kwargs": "temperature=0,max_gen_toks=4096",
+      "commands": [
+        [
+          "/Users/aiml_club/aiml-inference/.venv/bin/python",
+          "/Users/aiml_club/aiml-inference/bench/harness/lm_eval_bench.py",
+          "run",
+          "--model",
+          "bench-chat-completions",
+          "--model_args",
+          "model=default_model,base_url=http://127.0.0.1:8100/v1/chat/completions,num_concurrent=32,tokenized_requests=False,max_retries=3,timeout=3600",
+          "--tasks",
+          "mmlu_pro",
+          "--apply_chat_template",
+          "--gen_kwargs",
+          "temperature=0,max_gen_toks=4096",
+          "--output_path",
+          "/Users/aiml_club/aiml-inference/bench/results/glm_4bit_CRC-KKXDGWPW19_20261201/20261201T063539Z_CRC-KKXDGWPW19_c9a8de06/lm_eval/glm4.7-flash",
+          "--log_samples",
+          "--limit",
+          "100",
+          "--include_path",
+          "/Users/aiml_club/aiml-inference/bench/lm_eval_tasks"
+        ],
+        [
+          "/Users/aiml_club/aiml-inference/.venv/bin/python",
+          "/Users/aiml_club/aiml-inference/bench/harness/lm_eval_bench.py",
+          "run",
+          "--model",
+          "bench-chat-completions",
+          "--model_args",
+          "model=default_model,base_url=http://127.0.0.1:8100/v1/chat/completions,num_concurrent=32,tokenized_requests=False,max_retries=3,timeout=3600",
+          "--tasks",
+          "gpqa_diamond_cot_zeroshot,ifeval,gsm8k_cot_zeroshot,humaneval_chat,aime25",
+          "--apply_chat_template",
+          "--gen_kwargs",
+          "temperature=0,max_gen_toks=4096",
+          "--output_path",
+          "/Users/aiml_club/aiml-inference/bench/results/glm_4bit_CRC-KKXDGWPW19_20261201/20261201T063539Z_CRC-KKXDGWPW19_c9a8de06/lm_eval/glm4.7-flash",
+          "--log_samples",
+          "--include_path",
+          "/Users/aiml_club/aiml-inference/bench/lm_eval_tasks",
+          "--confirm_run_unsafe_code"
+        ]
+      ],
+      "results": [],
+      "returncode": 1,
+      "lm_eval_version": "0.4.13",
+      "server": {
+        "engine": "mlx",
+        "startup_s": 2.0,
+        "slots": 32,
+        "context": 16384,
+        "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+        "model": "glm4.7-flash",
+        "phase": "quality"
+      }
+    }
+  ],
+  "models_skipped": [],
+  "servers": [
+    {
+      "engine": "mlx",
+      "startup_s": 2.0,
+      "slots": 32,
+      "context": 16384,
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "/Users/aiml_club/aiml-inference/serving/mlx",
+        "--frozen",
+        "python",
+        "/Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py",
+        "--model",
+        "/Users/aiml_club/aiml-inference/models/mac/mini/models--mlx-community--GLM-4.7-Flash-4bit/snapshots/1454cffb1a21737e162f508e5bc70be9def89276",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8100",
+        "--max-tokens",
+        "4096",
+        "--decode-concurrency",
+        "32",
+        "--prompt-concurrency",
+        "32",
+        "--chat-template-args",
+        "{\"enable_thinking\":false}"
+      ],
+      "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+      "model": "glm4.7-flash",
+      "phase": "quality"
+    }
+  ],
+  "total_seconds": 48
+}

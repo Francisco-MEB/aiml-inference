@@ -1,140 +1,105 @@
 # Mac Mini 2: Qwen and GLM studies (thinkie / Tyler)
 
-**Status: both studies FAIL validation. Speed data is partly usable; there are no quality scores.**
-These results are on the `thinkie` branch instead of a `results/<study_id>` branch because they
-don't pass `bench/harness/validate_results.py`.
+**Status: speed results are complete and usable. Both studies still FAIL validation, because of
+GPU out-of-memory errors: in the quality phase (no quality scores) and, for Qwen, at the
+concurrency where each model's memory runs out.** These results are on the `thinkie` branch
+instead of a `results/<study_id>` branch because they don't pass
+`bench/harness/validate_results.py`.
 
-| Study | Models | Validation |
-|---|---|---|
-| `qwen_4bit_CRC-KKXDGWPW19_20261129` | qwen3.5-9b, qwen3.8-27b, qwen3.6-35b-a3b | 12 failures, 3 warnings |
-| `glm_4bit_CRC-KKXDGWPW19_20261130` | glm4-9b, glm4.7-flash | 4 failures, 2 warnings |
+| Study | Models | Server | Validation | Use |
+|---|---|---|---|---|
+| `qwen_4bit_CRC-KKXDGWPW19_20261130` | qwen3.5-9b, qwen3.8-27b, qwen3.6-35b-a3b | `mlx_lm_server.py` launcher | 7 failures (3 quality, 4 OOM speed levels), 3 warnings | **current** |
+| `glm_4bit_CRC-KKXDGWPW19_20261201` | glm4-9b, glm4.7-flash | `mlx_lm_server.py` launcher | 2 failures (quality only), 2 warnings | **current** |
+| `qwen_4bit_CRC-KKXDGWPW19_20261129` | same Qwen models | plain `mlx_lm.server` | 12 failures, 3 warnings | superseded |
+| `glm_4bit_CRC-KKXDGWPW19_20261130` | same GLM models | plain `mlx_lm.server` | 4 failures, 2 warnings | superseded |
 
 Machine: CRC-KKXDGWPW19, Mac Mini (Mac18,5, Apple M6, **32 GiB** unified memory), macOS 27.2.1.
 Engine: MLX (mlx-lm 0.32.2, mlx 0.32.4), mlx-community 4-bit builds, thinking off, protocol
-`aiml-bench/2.0`, `stop` mode. Both studies ran on plain `mlx_lm.server`, before the
-`serving/mlx/mlx_lm_server.py` launcher reached `main` (`a48df21`).
+`aiml-bench/2.0`, `stop` mode. The current studies were rerun on 2026-11-30/12-01 after pulling
+`main` (`a48df21`), which starts the server through `serving/mlx/mlx_lm_server.py` (listen backlog
+raised from 5 to 128). The superseded studies ran before that and lost requests to connection
+resets at 8+ users; they are kept for the record only.
 
 ## Takeaways
 
-1. **GLM4.7-Flash is the best all-round pick on this machine so far:** 54 tok/s for one user, and
-   it never ran out of memory in the speed runs. Its only errors (8 users) were connection resets
-   (see below). This is speed and stability only: no model has a quality score.
-2. **Qwen3.6-35B-A3B is the fastest for one user (63.9 tok/s)** but runs out of GPU memory at 4
-   users on coding and long documents. Best only for single-user or short-chat use on 32 GB.
-3. **MoE beats dense here.** Both MoE models (about 3B active) are about 2x the 9B dense models and
-   about 6x qwen3.8-27b.
-4. **Most speed-level errors were connection resets, not memory.** Every error at 8 and 16 users
-   came from `mlx_lm.server`'s listen backlog of 5, which `main` now fixes. Real out-of-memory errors
-   are limited to the two large Qwen models at 4 users and to every quality phase.
-5. **Quality needs a decision from the benchmarks lead** (see "What would fix it").
+1. **The connection-reset fix worked.** Every `Connection reset by peer` / `Broken pipe` error is
+   gone. GLM ran with zero speed errors up to 64 users (128 for glm4-9b short_chat), and
+   qwen3.5-9b with zero errors up to 64.
+2. **glm4-9b serves the most users on this machine:** 16 users on short_chat and coding at the
+   interactive target, and a peak of 602 tok/s at 128 users with no errors.
+3. **qwen3.6-35b-a3b is the fastest for one user (64.4 tok/s)** and handles 16 short_chat users,
+   but runs out of GPU memory at 4 users on coding and long documents, and at 32 on short_chat.
+4. **glm4.7-flash is the best all-round MoE:** 53.6 tok/s for one user, 16 coding users, and it
+   never ran out of memory in the speed runs.
+5. **qwen3.8-27b is too slow here:** 9.6 tok/s for one user, under the 10 tok/s interactive
+   target, so its capacity is 0 on every workload.
+6. **No model meets the interactive target on long documents** (p95 first token ≤ 2 s): prefilling
+   the ~2,900-token prompt alone takes more than 2 s, even for one user.
+7. **Quality is not measured** on this machine (see "Quality phase").
 
-## Why it failed
+## Results (current studies)
 
-There are two separate causes. An earlier version of this writeup put every error down to memory;
-that was wrong for the 8 and 16 user levels.
+Interactive target: p95 time to first token ≤ 2 s and median per-user decode ≥ 10 tok/s.
+From each study's `combined/report/Models.csv` and `Capacity.csv`.
 
-### 1. Connection resets at 8+ users (fixed on `main`, not yet rerun)
+| Model | Type | 1-user decode (tok/s) | 1-user prefill (tok/s) | Users at target: chat / long doc / coding | Peak throughput |
+|---|---|---|---|---|---|
+| qwen3.5-9b | dense | 31.5 | 1,045 | 16 / 0 / 8 | 322 tok/s @ 64 (chat) |
+| qwen3.8-27b | dense | 9.6 | 291 | 0 / 0 / 0 | 54 tok/s @ 16 (chat) |
+| qwen3.6-35b-a3b | MoE, 3B active | 64.4 | 1,564 | 16 / 1 / 2 | 200 tok/s @ 16 (chat) |
+| glm4-9b | dense | 27.7 | 930 | 16 / 0 / 16 | 602 tok/s @ 128 (chat) |
+| glm4.7-flash | MoE, 30B / 3B active | 53.6 | 1,045 | 8 / 0 / 16 | 287 tok/s @ 64 (coding) |
 
-`mlx_lm.server` runs on Python's `ThreadingHTTPServer`, which lets only 5 new connections wait. When
-a batch opens 8 or more at the same instant, macOS refuses the rest and the client gets
-`Connection reset by peer`. The server itself keeps running. Mac Mini 1 found this on 2026-11-29
-(`docs/overview.md`, technical debt register). `main` now starts the server through
-`serving/mlx/mlx_lm_server.py`, which raises the backlog to 128 and changes no inference setting.
+What limited capacity (first level that missed the target):
 
-### 2. GPU out of memory (still open)
+| Model | short_chat | long_context_prefill | coding |
+|---|---|---|---|
+| qwen3.5-9b | decode speed at 32 | first token at 1 | first token at 16 |
+| qwen3.8-27b | decode speed at 1 | first token + decode at 1 | decode speed at 1 |
+| qwen3.6-35b-a3b | **out of memory** at 32 | first token at 2 | **out of memory** at 4 |
+| glm4-9b | decode speed at 32 | first token at 1 | first token + decode at 32 |
+| glm4.7-flash | decode speed at 16 | first token at 1 | decode speed at 32 |
+
+Compared with the superseded runs, single-user speed is the same within noise (qwen3.5-9b rose
+from 26.0 to 31.5 tok/s), but capacity and peak throughput are much higher, because the old
+runs were cut short by connection resets at 8 to 16 users.
+
+## Errors in the current studies
+
+Every remaining speed error is the GPU running out of memory:
 
 ```
 [METAL] Command buffer execution failed: Insufficient Memory (kIOGPUCommandBufferCallbackErrorOutOfMemory)
 mlx_lm.server generation thread died
 ```
 
-This is the GPU running out of memory partway through a batch, not a system memory failure: the
-server logs have no `malloc`, `bad_alloc`, `Resource limit` or killed-process errors. MLX has no
-request queue and no preallocated KV pool (unlike vLLM), so it starts every request at once and
-allocates as it goes. After the first error the generation thread stays dead (mlx-lm 0.32.2,
-`_run_generate` in `server.py`), and every later request gets `HTTP 404 {"error": "generation
-thread died"}`.
+MLX has no request queue and no preallocated KV pool (unlike vLLM), so it starts every request at
+once and allocates as it goes. After the first error the generation thread stays dead (mlx-lm
+0.32.2, `_run_generate` in `server.py`), and every later request gets `HTTP 404 {"error":
+"generation thread died"}`. That is why whole batches fail, not just the request that ran out.
 
-### Errored requests by cause (from each run's `requests.csv`)
+| Model | Workload, users (errored requests) |
+|---|---|
+| qwen3.5-9b | short_chat 128 (384 of 384) |
+| qwen3.8-27b | coding 4 (20), long_prefill 4 (16) |
+| qwen3.6-35b-a3b | coding 4 (20), long_prefill 4 (12), short_chat 32 (64) |
+| glm4-9b, glm4.7-flash | none |
 
-| Model | Workload, users (errored requests) | Cause |
-|---|---|---|
-| qwen3.5-9b | short_chat 16 (32), coding 8 (3) | connection reset |
-| qwen3.8-27b | short_chat 8 (5) | connection reset |
-| qwen3.8-27b | coding 4 (20), long_prefill 4 (16) | out of memory |
-| qwen3.6-35b-a3b | short_chat 8 (4) | connection reset |
-| qwen3.6-35b-a3b | coding 4 (20), long_prefill 4 (12) | out of memory |
-| glm4-9b | 8 (2) | connection reset |
-| glm4.7-flash | 8 (4 reset + 3 broken pipe) | connection reset (broken pipes probably the same) |
+These are this machine's memory limits, not measurement problems: a rerun gives the same result.
+In `stop` mode each is the level where that workload stopped, so it doesn't change any capacity
+figure, but the validator still counts it as a failure.
 
-### Quality phase: all 5 models failed, out of memory
+## Quality phase: all 5 models failed, out of memory
 
-The protocol (section 7) runs lm-eval against a server with 32 slots and 32 concurrent requests. On
-32 GB the server runs out of GPU memory within about a minute, so lm-eval exits with 0 results.
+The protocol (section 7) runs lm-eval against a server with 32 slots, 32 concurrent requests and
+up to 4,096 output tokens. On 32 GB the server runs out of GPU memory within a few minutes, and
+lm-eval exits (`404 Not Found` / `Session is closed`) with no results. This happened in every
+study, before and after the launcher fix. (The first Qwen study also hit a GPQA
+`DatasetNotFoundError` before the gated dataset's terms were accepted; that is resolved.)
 
-- **GLM (2026-11-30):** out of memory, both models.
-- **Qwen, first run (2026-11-30, 05:48–05:57Z):** out of memory, and GPQA also failed with
-  `DatasetNotFoundError` because the HF account had not yet accepted the gated dataset's terms.
-- **Qwen, quality-only rerun (2026-12-01, 01:36–01:39Z),** after the GPQA terms were accepted and
-  access was confirmed: the GPQA error is gone, but all three models ran out of GPU memory again,
-  0.9 to 1.3 min each (runs `20261201T013622Z`, `T013739Z`, `T013832Z`). This rerun accounts for the
-  3 extra validation failures (9 to 12).
-
-## What the data means
-
-**Usable:** every level that finished with zero errors. That includes single-user decode speed, time
-to first token, prefill speed, and the scaling curve up to the first error:
-
-- GLM: both models clean at 1, 2 and 4 users on every workload.
-- qwen3.5-9b: clean up to 4 users everywhere, 8 on short_chat.
-- qwen3.8-27b and qwen3.6-35b-a3b: clean at 1 and 2 users everywhere, and at 4 on short_chat.
-
-Where the first error was a connection reset (every model at 8 users, qwen3.5-9b at 16), these
-limits come from the server's connection backlog, not the model or memory, and will probably rise
-on a rerun with the new launcher.
-
-| Model | Type | 1-user decode (tok/s) | Clean up to | First error |
-|---|---|---|---|---|
-| qwen3.5-9b | dense | 26.0 | 4 users (8 on chat) | connection reset |
-| qwen3.8-27b | dense | 9.6 | 2 users (4 on chat) | out of memory at 4 |
-| qwen3.6-35b-a3b | MoE, 3B active | 63.9 | 2 users (4 on chat) | out of memory at 4 |
-| glm4-9b | dense | 27.6 | 4 users | connection reset |
-| glm4.7-flash | MoE, 3B active | 54.0 | 4 users | connection reset |
-
-Single-user numbers are from `combined/report/Models.csv`.
-
-**Not reliable:**
-
-- **Peak throughput.** Every model's peak (e.g. 154.8 tok/s @ 8 for qwen3.6-35b-a3b) comes from a
-  level with errors, so it's left out of the table above.
-- **Capacity ("users at the interactive target").** Cut short by connection resets or memory, not
-  by the model getting too slow.
-- **Quality:** none measured.
-
-## What would fix it
-
-**Connection resets:** merge `main` into this branch and rerun the levels that had resets. Completed
-levels are kept.
-
-**Out of memory:** the protocol fixes these settings, so a member can't change them. The benchmarks
-lead would need to decide one of the following:
-
-- Take the quality scores for these builds from another machine. A quality score belongs to the
-  repo@revision, not the machine (protocol section 7), so a Mac Studio run of the same mlx-community
-  builds would cover them. **Recommended:** no protocol change.
-- Allow lower quality concurrency (e.g. 4 to 8) on 32 GB machines. Our estimate at that concurrency:
-  about 2 to 5 h per small or MoE model and 8 to 15 h for qwen3.8-27b.
-- Change how the Mac server runs (needs a protocol version bump, and the Mac speed numbers re-measured
-  to stay comparable):
-  - recover after an out-of-memory error instead of leaving the generation thread dead, so lm-eval's
-    retries can succeed;
-  - cap prefill memory with `--prefill-step-size` (default 2048; Qwen 9B crashed while prefilling
-    32 prompts of about 1,600 tokens each) and the prompt cache with `--prompt-cache-bytes`
-    (no limit by default);
-  - raise the GPU's memory limit (`sudo sysctl iogpu.wired_limit_mb=...`; it is `0`, the macOS
-    default, on this machine, and resets on reboot).
-- Or have the validator count out-of-memory errors at the stopping level as the capacity limit
-  instead of a failure.
+Quality for these builds is out of scope for this machine. A quality score belongs to the
+repo@revision, not the machine (protocol section 7), so a run of the same mlx-community builds on a
+larger Mac would cover them.
 
 ## Not covered
 

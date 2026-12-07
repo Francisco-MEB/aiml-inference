@@ -1,0 +1,45 @@
+key,value
+run_id,combined
+timestamp_utc,2026-12-01T05:20:46+00:00
+hostname,CRC-KKXDGWPW19
+user,aiml_club
+os,macOS 27.2.1
+arch,arm64
+cpu,Apple M6
+hw_model,"Mac18,5"
+mem_total_gib,32.0
+gpu,Apple Silicon (unified memory)
+gpu_wired_limit_mb,0
+backend.type,mlx
+backend.host,127.0.0.1
+backend.port,8100
+uv_version,uv 0.13.9 (6b2d39dcc 2026-11-17 aarch64-apple-darwin)
+config_sha256,c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e
+config_path,bench/configs/glm_4bit_CRC-KKXDGWPW19_20261201.json
+cli_overrides,see merged_from: one entry per source run
+prompts_sha256,5c7772860192c2ae65e360358407585aca613810ddfa05687ff67b5b7a8e199d
+git_commit,2e6aa40e41be203c8c8e0c340f8a7447cc50a69d
+git_branch,dev
+git_dirty,False
+python,3.15.2
+other_gpu_processes_at_start,[]
+preflight_ok,True
+preflight_problems,[]
+loadavg_at_start,"[1.486328125, 1.24072265625, 1.18310546875]"
+protocol_version,aiml-bench/2.0
+study_id,glm_4bit_CRC-KKXDGWPW19_20261201
+study.id,glm_4bit_CRC-KKXDGWPW19_20261201
+study.member,thinkie
+study.machine,CRC-KKXDGWPW19
+study.hardware,"Mac18,5 Apple M6, 32 GiB unified"
+study.family,glm
+study.notes,"Small model differs by engine: GLM 4.6V Flash (served text-only) on vLLM, which has a 4-bit build like the rest of the Dell study; GLM 4 9B on MLX, because mlx-lm cannot load GLM 4.6V (it needs mlx-vlm) and GLM 4 9B has no 4-bit build for vLLM. No vendor 4-bit GLM fits one GB10; the Dell study uses community W4A16 builds (cyankiwi), recorded as a deviation."
+study.left_out,"[{'key': 'glm4.6v-flash', 'reason': 'no mlx build in the catalog'}, {'key': 'glm4.5-air', 'reason': 'too large for this machine at every build (bf16 213.7 GB, 8bit 113.55 GB, 4bit 60.14 GB)'}]"
+quantization,4bit
+engine,mlx
+slots,varies by run: see merged_from (protocol studies use slots equal to the number of simultaneous users at each level)
+context_per_sequence,4096
+protocol_deviations,[]
+workloads,"['short_chat', 'long_prefill', 'coding']"
+merged_from,"[{'variant': 'glm4-9b (4bit)', 'run_id': '20261201T052033Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '1', 'levels': [1], 'requests': 15, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat', 'long_prefill', 'coding'], 'concurrency_levels': [1], 'reps': 5, 'slots': 1, 'models': ['glm4-9b']}, 'complete_run': True}, {'variant': 'glm4-9b (4bit)', 'run_id': '20261201T052325Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '2', 'levels': [2], 'requests': 30, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat', 'long_prefill', 'coding'], 'concurrency_levels': [2], 'reps': 5, 'slots': 2, 'models': ['glm4-9b']}, 'complete_run': True}, {'variant': 'glm4-9b (4bit)', 'run_id': '20261201T052635Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '4', 'levels': [4], 'requests': 60, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat', 'long_prefill', 'coding'], 'concurrency_levels': [4], 'reps': 5, 'slots': 4, 'models': ['glm4-9b']}, 'complete_run': True}, {'variant': 'glm4-9b (4bit)', 'run_id': '20261201T054952Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '8', 'levels': [8], 'requests': 80, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat', 'coding'], 'concurrency_levels': [8], 'reps': 5, 'slots': 8, 'models': ['glm4-9b']}, 'complete_run': True}, {'variant': 'glm4-9b (4bit)', 'run_id': '20261201T055300Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '16', 'levels': [16], 'requests': 160, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat', 'coding'], 'concurrency_levels': [16], 'reps': 5, 'slots': 16, 'models': ['glm4-9b']}, 'complete_run': True}, {'variant': 'glm4-9b (4bit)', 'run_id': '20261201T055722Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '32', 'levels': [32], 'requests': 192, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat', 'coding'], 'concurrency_levels': [32], 'reps': 3, 'slots': 32, 'models': ['glm4-9b']}, 'complete_run': True}, {'variant': 'glm4-9b (4bit)', 'run_id': '20261201T060033Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '64', 'levels': [64], 'requests': 384, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat', 'coding'], 'concurrency_levels': [64], 'reps': 3, 'slots': 64, 'models': ['glm4-9b']}, 'complete_run': True}, {'variant': 'glm4-9b (4bit)', 'run_id': '20261201T060551Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '128', 'levels': [128], 'requests': 384, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat'], 'concurrency_levels': [128], 'reps': 3, 'slots': 128, 'models': ['glm4-9b']}, 'complete_run': True}, {'variant': 'glm4.7-flash (4bit)', 'run_id': '20261201T053025Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '1', 'levels': [1], 'requests': 15, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat', 'long_prefill', 'coding'], 'concurrency_levels': [1], 'reps': 5, 'slots': 1, 'models': ['glm4.7-flash']}, 'complete_run': True}, {'variant': 'glm4.7-flash (4bit)', 'run_id': '20261201T053211Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '2', 'levels': [2], 'requests': 30, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat', 'long_prefill', 'coding'], 'concurrency_levels': [2], 'reps': 5, 'slots': 2, 'models': ['glm4.7-flash']}, 'complete_run': True}, {'variant': 'glm4.7-flash (4bit)', 'run_id': '20261201T053442Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '4', 'levels': [4], 'requests': 60, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat', 'long_prefill', 'coding'], 'concurrency_levels': [4], 'reps': 5, 'slots': 4, 'models': ['glm4.7-flash']}, 'complete_run': True}, {'variant': 'glm4.7-flash (4bit)', 'run_id': '20261201T061548Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '8', 'levels': [8], 'requests': 80, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat', 'coding'], 'concurrency_levels': [8], 'reps': 5, 'slots': 8, 'models': ['glm4.7-flash']}, 'complete_run': True}, {'variant': 'glm4.7-flash (4bit)', 'run_id': '20261201T061919Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '16', 'levels': [16], 'requests': 160, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat', 'coding'], 'concurrency_levels': [16], 'reps': 5, 'slots': 16, 'models': ['glm4.7-flash']}, 'complete_run': True}, {'variant': 'glm4.7-flash (4bit)', 'run_id': '20261201T062414Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '32', 'levels': [32], 'requests': 192, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat', 'coding'], 'concurrency_levels': [32], 'reps': 3, 'slots': 32, 'models': ['glm4.7-flash']}, 'complete_run': True}, {'variant': 'glm4.7-flash (4bit)', 'run_id': '20261201T062917Z_CRC-KKXDGWPW19_c9a8de06', 'slots': '64', 'levels': [64], 'requests': 384, 'git_commit': '2e6aa40e41be203c8c8e0c340f8a7447cc50a69d', 'config_sha256': 'c9a8de0639c3bdb84f6923fdfec49ae62565116094020b54997183ab4c65309e', 'cli_overrides': {'workloads': ['short_chat', 'coding'], 'concurrency_levels': [64], 'reps': 3, 'slots': 64, 'models': ['glm4.7-flash']}, 'complete_run': True}]"
+phase_seconds.idle_baseline,10.0

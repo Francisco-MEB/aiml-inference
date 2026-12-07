@@ -1,0 +1,19 @@
+[
+  {
+    "key": "qwen3.8-27b",
+    "tag": "mlx-community/Qwen3.8-27B-4bit",
+    "repo": "mlx-community/Qwen3.8-27B-4bit",
+    "revision": "b935172e4bb5dcd0543774a34748fb92422e3027",
+    "pinned_weight_files": 3,
+    "ok": true,
+    "checks": {
+      "model-00001-of-00003.safetensors": true,
+      "model-00002-of-00003.safetensors": true,
+      "model-00003-of-00003.safetensors": true
+    },
+    "missing": [],
+    "size_bytes": 16054541349,
+    "snapshot": "/Users/aiml_club/aiml-inference/models/mac/mini/models--mlx-community--Qwen3.8-27B-4bit/snapshots/b935172e4bb5dcd0543774a34748fb92422e3027",
+    "rehashed": false
+  }
+]

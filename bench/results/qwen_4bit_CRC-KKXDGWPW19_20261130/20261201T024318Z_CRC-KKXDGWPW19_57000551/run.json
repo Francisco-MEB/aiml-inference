@@ -1,0 +1,86 @@
+{
+  "run_id": "20261201T024318Z_CRC-KKXDGWPW19_57000551",
+  "phases": [
+    {
+      "phase": "idle_baseline",
+      "start_unix": 1796092999.028,
+      "end_unix": 1796093009.038,
+      "seconds": 10.0
+    },
+    {
+      "phase": "pull_verify",
+      "start_unix": 1796093009.038,
+      "end_unix": 1796093009.411,
+      "seconds": 0.4
+    },
+    {
+      "phase": "speed:qwen3.6-35b-a3b",
+      "start_unix": 1796093009.652,
+      "end_unix": 1796093072.628,
+      "seconds": 63.0
+    }
+  ],
+  "models": [
+    {
+      "key": "qwen3.6-35b-a3b",
+      "tag": "mlx-community/Qwen3.6-35B-A3B-4bit",
+      "fits_gpu": true,
+      "load_plus_warmup_s": 1.87,
+      "thinking_check": {
+        "pinned_setting": {
+          "reasoning_chars": 0,
+          "content_chars": 276,
+          "error": ""
+        }
+      },
+      "capped": [],
+      "reasoning_chars_total": 0,
+      "errors": 32,
+      "server": {
+        "engine": "mlx",
+        "startup_s": 2.0,
+        "slots": 4,
+        "context": 4096,
+        "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+        "model": "qwen3.6-35b-a3b"
+      },
+      "server_after": {}
+    }
+  ],
+  "quality": [],
+  "models_skipped": [],
+  "servers": [
+    {
+      "engine": "mlx",
+      "startup_s": 2.0,
+      "slots": 4,
+      "context": 4096,
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "/Users/aiml_club/aiml-inference/serving/mlx",
+        "--frozen",
+        "python",
+        "/Users/aiml_club/aiml-inference/serving/mlx/mlx_lm_server.py",
+        "--model",
+        "/Users/aiml_club/aiml-inference/models/mac/mini/models--mlx-community--Qwen3.6-35B-A3B-4bit/snapshots/38740b847e4cb78f352aba30aa41c76e08e6eb46",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8100",
+        "--max-tokens",
+        "4096",
+        "--decode-concurrency",
+        "4",
+        "--prompt-concurrency",
+        "4",
+        "--chat-template-args",
+        "{\"enable_thinking\":false}"
+      ],
+      "engine_version": "mlx-lm 0.32.2, mlx 0.32.4",
+      "model": "qwen3.6-35b-a3b"
+    }
+  ],
+  "total_seconds": 74
+}
