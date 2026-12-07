@@ -1,0 +1,7 @@
+model,users,workloads,actual_min,run_id,projected_min_stop,projected_min_all,projected_min_cap:10
+kimi-dev-72b,1,short_chat long_prefill coding,42.38,20261202T022254Z_promaxgb10-2c9c_0dacc2db,,,
+kimi-dev-72b,2,short_chat long_prefill coding,18.8,20261202T030517Z_promaxgb10-2c9c_0dacc2db,,,
+kimi-dev-72b,4,short_chat long_prefill coding,20.3,20261202T032405Z_promaxgb10-2c9c_0dacc2db,,,
+kimi-dev-72b,8,short_chat coding,13.53,20261202T035523Z_promaxgb10-2c9c_0dacc2db,21.76,31.69,31.69
+kimi-dev-72b,16,short_chat coding,13.93,20261202T040856Z_promaxgb10-2c9c_0dacc2db,22.17,38.05,35.35
+kimi-dev-72b,32,short_chat coding,10.92,20261202T042251Z_promaxgb10-2c9c_0dacc2db,19.15,35.79,34.69

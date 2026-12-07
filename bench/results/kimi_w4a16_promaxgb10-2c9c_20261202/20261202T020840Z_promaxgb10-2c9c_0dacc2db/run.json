@@ -1,0 +1,35 @@
+{
+  "run_id": "20261202T020840Z_promaxgb10-2c9c_0dacc2db",
+  "phases": [
+    {
+      "phase": "idle_baseline",
+      "start_unix": 1796177320.312,
+      "end_unix": 1796177330.313,
+      "seconds": 10.0
+    },
+    {
+      "phase": "pull_verify",
+      "start_unix": 1796177330.313,
+      "end_unix": 1796177330.34,
+      "seconds": 0.0
+    },
+    {
+      "phase": "speed:moonlight-16b-a3b",
+      "start_unix": 1796177330.415,
+      "end_unix": 1796177338.418,
+      "seconds": 8.0
+    }
+  ],
+  "models": [
+    {
+      "key": "moonlight-16b-a3b",
+      "tag": "nm-testing/Moonlight-16B-A3B.w4a16",
+      "fits_gpu": false,
+      "server_error": "\", line 119, in with_retry\n    return func()\n           ^^^^^^\n  File \"/home/jcarte25/aiml-inference/serving/vllm/.venv/lib/python3.12/site-packages/vllm/transformers_utils/config.py\", line 928, in <lambda>\n    lambda: config_parser.parse(\n            ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jcarte25/aiml-inference/serving/vllm/.venv/lib/python3.12/site-packages/vllm/transformers_utils/config.py\", line 445, in parse\n    config = AutoConfig.from_pretrained(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jcarte25/aiml-inference/serving/vllm/.venv/lib/python3.12/site-packages/transformers/models/auto/configuration_auto.py\", line 414, in from_pretrained\n    config_class = get_class_from_dynamic_module(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jcarte25/aiml-inference/serving/vllm/.venv/lib/python3.12/site-packages/transformers/dynamic_module_utils.py\", line 611, in get_class_from_dynamic_module\n    final_module = get_cached_module_file(\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jcarte25/aiml-inference/serving/vllm/.venv/lib/python3.12/site-packages/transformers/dynamic_module_utils.py\", line 420, in get_cached_module_file\n    resolved_module_file = cached_file(\n                           ^^^^^^^^^^^^\n  File \"/home/jcarte25/aiml-inference/serving/vllm/.venv/lib/python3.12/site-packages/transformers/utils/hub.py\", line 370, in cached_file\n    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jcarte25/aiml-inference/serving/vllm/.venv/lib/python3.12/site-packages/transformers/utils/hub.py\", line 620, in cached_files\n    raise OSError(\nOSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."
+    }
+  ],
+  "quality": [],
+  "models_skipped": [],
+  "servers": [],
+  "total_seconds": 19
+}

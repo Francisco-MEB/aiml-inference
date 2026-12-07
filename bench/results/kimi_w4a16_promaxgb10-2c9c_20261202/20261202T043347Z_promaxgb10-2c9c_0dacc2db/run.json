@@ -1,0 +1,471 @@
+{
+  "run_id": "20261202T043347Z_promaxgb10-2c9c_0dacc2db",
+  "phases": [
+    {
+      "phase": "idle_baseline",
+      "start_unix": 1796186027.585,
+      "end_unix": 1796186037.585,
+      "seconds": 10.0
+    },
+    {
+      "phase": "pull_verify",
+      "start_unix": 1796186037.585,
+      "end_unix": 1796186037.647,
+      "seconds": 0.1
+    },
+    {
+      "phase": "quality:kimi-dev-72b",
+      "start_unix": 1796186037.727,
+      "end_unix": 1796214505.304,
+      "seconds": 28467.6
+    }
+  ],
+  "models": [],
+  "quality": [
+    {
+      "model_key": "kimi-dev-72b",
+      "model_tag": "cyankiwi/Kimi-Dev-72B-AWQ-4bit",
+      "limit": null,
+      "limits": {
+        "mmlu_pro": 100
+      },
+      "tasks_requested": [
+        "mmlu_pro",
+        "gpqa_diamond_cot_zeroshot",
+        "ifeval",
+        "gsm8k_cot_zeroshot",
+        "humaneval_chat",
+        "aime25"
+      ],
+      "tasks_skipped": [],
+      "gen_kwargs": "temperature=0,max_gen_toks=4096",
+      "commands": [
+        [
+          "/home/jcarte25/aiml-inference/.venv/bin/python",
+          "/home/jcarte25/aiml-inference/bench/harness/lm_eval_bench.py",
+          "run",
+          "--model",
+          "bench-chat-completions",
+          "--model_args",
+          "model=cyankiwi/Kimi-Dev-72B-AWQ-4bit,base_url=http://127.0.0.1:8100/v1/chat/completions,num_concurrent=32,tokenized_requests=False,max_retries=3,timeout=3600",
+          "--tasks",
+          "mmlu_pro",
+          "--apply_chat_template",
+          "--gen_kwargs",
+          "temperature=0,max_gen_toks=4096",
+          "--output_path",
+          "/home/jcarte25/aiml-inference/bench/results/kimi_w4a16_promaxgb10-2c9c_20261202/20261202T043347Z_promaxgb10-2c9c_0dacc2db/lm_eval/kimi-dev-72b",
+          "--log_samples",
+          "--limit",
+          "100",
+          "--include_path",
+          "/home/jcarte25/aiml-inference/bench/lm_eval_tasks"
+        ],
+        [
+          "/home/jcarte25/aiml-inference/.venv/bin/python",
+          "/home/jcarte25/aiml-inference/bench/harness/lm_eval_bench.py",
+          "run",
+          "--model",
+          "bench-chat-completions",
+          "--model_args",
+          "model=cyankiwi/Kimi-Dev-72B-AWQ-4bit,base_url=http://127.0.0.1:8100/v1/chat/completions,num_concurrent=32,tokenized_requests=False,max_retries=3,timeout=3600",
+          "--tasks",
+          "gpqa_diamond_cot_zeroshot,ifeval,gsm8k_cot_zeroshot,humaneval_chat,aime25",
+          "--apply_chat_template",
+          "--gen_kwargs",
+          "temperature=0,max_gen_toks=4096",
+          "--output_path",
+          "/home/jcarte25/aiml-inference/bench/results/kimi_w4a16_promaxgb10-2c9c_20261202/20261202T043347Z_promaxgb10-2c9c_0dacc2db/lm_eval/kimi-dev-72b",
+          "--log_samples",
+          "--include_path",
+          "/home/jcarte25/aiml-inference/bench/lm_eval_tasks",
+          "--confirm_run_unsafe_code"
+        ]
+      ],
+      "results": [
+        {
+          "task": "mmlu_pro_biology",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_biology",
+          "metric": "exact_match,custom-extract",
+          "value": 0.77,
+          "n": 100,
+          "stderr": 0.04229525846816506
+        },
+        {
+          "task": "mmlu_pro_business",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_business",
+          "metric": "exact_match,custom-extract",
+          "value": 0.69,
+          "n": 100,
+          "stderr": 0.04648231987117316
+        },
+        {
+          "task": "mmlu_pro_chemistry",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_chemistry",
+          "metric": "exact_match,custom-extract",
+          "value": 0.64,
+          "n": 100,
+          "stderr": 0.04824181513244218
+        },
+        {
+          "task": "mmlu_pro_computer_science",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_computer_science",
+          "metric": "exact_match,custom-extract",
+          "value": 0.76,
+          "n": 100,
+          "stderr": 0.04292346959909282
+        },
+        {
+          "task": "mmlu_pro_economics",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_economics",
+          "metric": "exact_match,custom-extract",
+          "value": 0.78,
+          "n": 100,
+          "stderr": 0.04163331998932263
+        },
+        {
+          "task": "mmlu_pro_engineering",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_engineering",
+          "metric": "exact_match,custom-extract",
+          "value": 0.54,
+          "n": 100,
+          "stderr": 0.05009082659620332
+        },
+        {
+          "task": "mmlu_pro_health",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_health",
+          "metric": "exact_match,custom-extract",
+          "value": 0.66,
+          "n": 100,
+          "stderr": 0.04760952285695237
+        },
+        {
+          "task": "mmlu_pro_history",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_history",
+          "metric": "exact_match,custom-extract",
+          "value": 0.65,
+          "n": 100,
+          "stderr": 0.047937248544110196
+        },
+        {
+          "task": "mmlu_pro_law",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_law",
+          "metric": "exact_match,custom-extract",
+          "value": 0.46,
+          "n": 100,
+          "stderr": 0.05009082659620332
+        },
+        {
+          "task": "mmlu_pro_math",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_math",
+          "metric": "exact_match,custom-extract",
+          "value": 0.81,
+          "n": 100,
+          "stderr": 0.03942772444036624
+        },
+        {
+          "task": "mmlu_pro_other",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_other",
+          "metric": "exact_match,custom-extract",
+          "value": 0.62,
+          "n": 100,
+          "stderr": 0.048783173121456316
+        },
+        {
+          "task": "mmlu_pro_philosophy",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_philosophy",
+          "metric": "exact_match,custom-extract",
+          "value": 0.58,
+          "n": 100,
+          "stderr": 0.049604496374885836
+        },
+        {
+          "task": "mmlu_pro_physics",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_physics",
+          "metric": "exact_match,custom-extract",
+          "value": 0.67,
+          "n": 100,
+          "stderr": 0.047258156262526094
+        },
+        {
+          "task": "mmlu_pro_psychology",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_psychology",
+          "metric": "exact_match,custom-extract",
+          "value": 0.78,
+          "n": 100,
+          "stderr": 0.04163331998932261
+        },
+        {
+          "task": "mmlu_pro",
+          "metric": "sample_len",
+          "value": 1400,
+          "n": null,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro",
+          "metric": "exact_match,custom-extract",
+          "value": 0.6721428571428572,
+          "n": null,
+          "stderr": 0.012329856268293811
+        },
+        {
+          "task": "gpqa_diamond_cot_zeroshot",
+          "metric": "sample_len",
+          "value": 198,
+          "n": 198,
+          "stderr": null
+        },
+        {
+          "task": "gpqa_diamond_cot_zeroshot",
+          "metric": "exact_match,strict-match",
+          "value": 0.0,
+          "n": 198,
+          "stderr": 0.0
+        },
+        {
+          "task": "gpqa_diamond_cot_zeroshot",
+          "metric": "exact_match,flexible-extract",
+          "value": 0.5,
+          "n": 198,
+          "stderr": 0.035623524993954825
+        },
+        {
+          "task": "ifeval",
+          "metric": "sample_len",
+          "value": 541,
+          "n": 541,
+          "stderr": null
+        },
+        {
+          "task": "ifeval",
+          "metric": "prompt_level_strict_acc,none",
+          "value": 0.33271719038817005,
+          "n": 541,
+          "stderr": 0.020276626829210515
+        },
+        {
+          "task": "ifeval",
+          "metric": "inst_level_strict_acc,none",
+          "value": 0.46642685851318944,
+          "n": 541,
+          "stderr": "N/A"
+        },
+        {
+          "task": "ifeval",
+          "metric": "prompt_level_loose_acc,none",
+          "value": 0.33826247689463956,
+          "n": 541,
+          "stderr": 0.020359772138166046
+        },
+        {
+          "task": "ifeval",
+          "metric": "inst_level_loose_acc,none",
+          "value": 0.47721822541966424,
+          "n": 541,
+          "stderr": "N/A"
+        },
+        {
+          "task": "gsm8k_cot_zeroshot",
+          "metric": "sample_len",
+          "value": 1319,
+          "n": 1319,
+          "stderr": null
+        },
+        {
+          "task": "gsm8k_cot_zeroshot",
+          "metric": "exact_match,strict-match",
+          "value": 0.009097801364670205,
+          "n": 1319,
+          "stderr": 0.002615326510775672
+        },
+        {
+          "task": "gsm8k_cot_zeroshot",
+          "metric": "exact_match,flexible-extract",
+          "value": 0.846095526914329,
+          "n": 1319,
+          "stderr": 0.009939799304049
+        },
+        {
+          "task": "humaneval_chat",
+          "metric": "sample_len",
+          "value": 164,
+          "n": 164,
+          "stderr": null
+        },
+        {
+          "task": "humaneval_chat",
+          "metric": "pass@1,extract_code",
+          "value": 0.8597560975609756,
+          "n": 164,
+          "stderr": 0.027197928271392554
+        },
+        {
+          "task": "aime25",
+          "metric": "sample_len",
+          "value": 30,
+          "n": 30,
+          "stderr": null
+        },
+        {
+          "task": "aime25",
+          "metric": "exact_match,none",
+          "value": 0.23333333333333334,
+          "n": 30,
+          "stderr": 0.07854032324531729
+        }
+      ],
+      "returncode": 0,
+      "lm_eval_version": "0.4.13",
+      "server": {
+        "engine": "vllm",
+        "startup_s": 276.1,
+        "slots": 32,
+        "context": 16384,
+        "engine_version": "0.33.0",
+        "kv_cache_dtype": "auto",
+        "kv_cache_tokens": 186240,
+        "prefix_caching": "True",
+        "preemptions": 0.0,
+        "prefix_cache_hits": 0.0,
+        "prefix_cache_queries": 0.0,
+        "weights_loaded_gib": 41.7,
+        "kv_cache_available_gib": 56.84,
+        "kv_cache_tokens_logged": 186240,
+        "max_concurrency_logged": 11.37,
+        "model": "kimi-dev-72b",
+        "phase": "quality"
+      }
+    }
+  ],
+  "models_skipped": [],
+  "servers": [
+    {
+      "engine": "vllm",
+      "startup_s": 276.1,
+      "slots": 32,
+      "context": 16384,
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "/home/jcarte25/aiml-inference/serving/vllm",
+        "--frozen",
+        "vllm",
+        "serve",
+        "/home/jcarte25/aiml-inference/models/dell/models--cyankiwi--Kimi-Dev-72B-AWQ-4bit/snapshots/d2c89703b80697378b8b94e699b7b58835e3fe6e",
+        "--served-model-name",
+        "cyankiwi/Kimi-Dev-72B-AWQ-4bit",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8100",
+        "--max-num-seqs",
+        "32",
+        "--max-model-len",
+        "16384",
+        "--gpu-memory-utilization",
+        "0.85",
+        "--trust-remote-code"
+      ],
+      "engine_version": "0.33.0",
+      "kv_cache_dtype": "auto",
+      "kv_cache_tokens": 186240,
+      "prefix_caching": "True",
+      "preemptions": 0.0,
+      "prefix_cache_hits": 0.0,
+      "prefix_cache_queries": 0.0,
+      "weights_loaded_gib": 41.7,
+      "kv_cache_available_gib": 56.84,
+      "kv_cache_tokens_logged": 186240,
+      "max_concurrency_logged": 11.37,
+      "model": "kimi-dev-72b",
+      "phase": "quality"
+    }
+  ],
+  "total_seconds": 28478
+}

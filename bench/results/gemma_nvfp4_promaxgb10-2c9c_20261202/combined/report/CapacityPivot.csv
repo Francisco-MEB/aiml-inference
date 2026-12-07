@@ -1,0 +1,4 @@
+model,short_chat,long_context_prefill,coding
+gemma4-12b (nvfp4),>=128,2,64
+gemma4-26b-a4b (nvfp4),>=128,4,>=128
+gemma4-31b (nvfp4),8,1,8

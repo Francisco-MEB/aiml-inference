@@ -1,0 +1,152 @@
+{
+  "protocol": "aiml-bench/2.0",
+  "study": {
+    "id": "gemma_nvfp4_promaxgb10-2c9c_20261202",
+    "member": "jcarte25",
+    "machine": "promaxgb10-2c9c",
+    "hardware": "NVIDIA GB10, 122 GiB unified memory",
+    "family": "gemma",
+    "notes": "On vLLM Gemma runs at NVFP4 (Red Hat builds) by choice although BF16 fits: it puts Gemma in the same 4-bit class as the other families on the Dells and makes the dense 31B usable interactively (~23 GB instead of ~63 GB). Small to large: Gemma 4 12B (dense, a plain parameter count; E4B's 'effective' 4B has no NVFP4 build), 26B-A4B (Google's only MoE) and 31B (Google's largest open model; there is no bigger Gemma MoE). On MLX Gemma prefers 4-bit for the same reason, so the Mac Studio (128 GB) against a GB10 (128 GB) is 4-bit against 4-bit, not BF16 against NVFP4.",
+    "left_out": []
+  },
+  "quantization": "nvfp4",
+  "backend": {
+    "type": "vllm",
+    "host": "127.0.0.1",
+    "port": 8100
+  },
+  "server": {
+    "vllm_project": "serving/vllm",
+    "mlx_project": "serving/mlx",
+    "startup_timeout_s": 1800
+  },
+  "models": [
+    {
+      "key": "gemma4-12b",
+      "label": "Gemma 4 12B",
+      "size_class": "small",
+      "arch": "dense",
+      "params_b": 12.0,
+      "active_params_b": 12.0,
+      "tag": "RedHatAI/gemma-4-12B-it-NVFP4",
+      "repo": "RedHatAI/gemma-4-12B-it-NVFP4",
+      "revision": "8965ad1c93dccb43e05e7882d98f2d32c0dd434d",
+      "quantization": "nvfp4",
+      "weight_format": "compressed-tensors",
+      "bits_per_weight": 6.84,
+      "model_blob_gb": 10.26,
+      "gated": false,
+      "download_exclude": [
+        "*/*"
+      ],
+      "server_args": [
+        "--reasoning-parser",
+        "gemma4",
+        "--language-model-only"
+      ],
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "extra_body": {},
+      "thinking_off": "enable_thinking=false (Gemma 4 thinks only when asked)",
+      "thinking_cannot_disable": false,
+      "weight_files": {
+        "model.safetensors": {
+          "sha256": "2a47698057868018a97213e4504e37a7aacc22d13fd977af51965b1113afaf27",
+          "size": 10264269928
+        }
+      }
+    }
+  ],
+  "request": {
+    "temperature": 0,
+    "max_tokens": 256,
+    "thinking": "off",
+    "cache_busting": "each request's user message starts with a deterministic 8-hex nonce so the server's prompt cache cannot skip prefill",
+    "timeout_s": 1800
+  },
+  "sweep": {
+    "concurrency_levels": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "reps": 5,
+    "reps_from_32_users": 3,
+    "warmup_max_tokens": 16,
+    "warmup_all_slots": true,
+    "idle_baseline_s": 10
+  },
+  "thresholds": {
+    "p95_ttft_s_max": 2.0,
+    "decode_tps_min": 10.0,
+    "decode_stat": "median",
+    "decode_stats": [
+      "median",
+      "mean",
+      "p05",
+      "min"
+    ],
+    "scenarios": [
+      {
+        "name": "interactive",
+        "p95_ttft_s_max": 2.0,
+        "decode_tps_min": 10.0
+      },
+      {
+        "name": "relaxed",
+        "p95_ttft_s_max": 5.0,
+        "decode_tps_min": 5.0
+      },
+      {
+        "name": "strict",
+        "p95_ttft_s_max": 1.0,
+        "decode_tps_min": 20.0
+      }
+    ]
+  },
+  "run": {
+    "time_budget_hours": 24
+  },
+  "prompts": {
+    "path": "prompts/prompts_v1.jsonl",
+    "sha256": "5c7772860192c2ae65e360358407585aca613810ddfa05687ff67b5b7a8e199d"
+  },
+  "power": {
+    "interval_s": 1,
+    "source": "nvidia-smi power.draw on NVIDIA (GPU only; unified memory and CPU are not included, so use the wall meter for system power). Not recorded on Macs in 2.0."
+  },
+  "quality": {
+    "enabled": true,
+    "tasks": [
+      "mmlu_pro",
+      "gpqa_diamond_cot_zeroshot",
+      "ifeval",
+      "gsm8k_cot_zeroshot",
+      "humaneval_chat",
+      "aime25"
+    ],
+    "limits": {
+      "mmlu_pro": 100
+    },
+    "gated_tasks": [
+      "gpqa_diamond_cot_zeroshot"
+    ],
+    "code_exec_tasks": [
+      "humaneval_chat"
+    ],
+    "allow_code_execution": true,
+    "num_concurrent": 32,
+    "slots": 32,
+    "context": 16384,
+    "max_gen_toks": 4096,
+    "include_path": "lm_eval_tasks",
+    "gen_kwargs": "temperature=0"
+  },
+  "quantization_publisher": "Red Hat AI"
+}

@@ -1,0 +1,16 @@
+model,prompt_class,concurrency,n_requests,n_batches,errors,prompt_tokens_mean,output_tokens_mean,ttft_mean_s,ttft_p50_s,ttft_p95_s,ttft_max_s,e2e_mean_s,decode_tps_per_req_mean,decode_tps_per_req_median,decode_tps_per_req_p05,decode_tps_per_req_min,prefill_tps_est_mean,prefill_note,aggregate_tps_mean,aggregate_tps_min,aggregate_tps_max,scaling_efficiency,output_tokens_per_hour,gpu_power_avg_w,gpu_joules_per_output_token,wall_power_avg_w,wall_joules_per_output_token,reasoning_chars
+kimi-dev-72b (w4a16),short_chat,1,5,5,0,56.0,256.0,0.213,0.212,0.215,0.215,47.65,5.38,5.38,5.37,5.37,264.18,valid (no queueing),5.37,5.36,5.38,1.0,19332,30.65,5.705,,,0
+kimi-dev-72b (w4a16),short_chat,2,10,5,0,56.0,256.0,0.336,0.407,0.419,0.419,48.34,5.31,5.31,5.3,5.3,183.89,includes queueing; use N=1,10.58,10.56,10.59,0.985,38088,30.79,2.911,,,0
+kimi-dev-72b (w4a16),short_chat,4,20,5,0,56.0,256.0,0.533,0.617,0.623,0.624,48.87,5.28,5.27,5.26,5.26,118.54,includes queueing; use N=1,20.94,20.9,20.97,0.975,75384,31.24,1.492,,,0
+kimi-dev-72b (w4a16),short_chat,8,40,5,0,56.0,256.0,1.014,1.104,1.123,1.124,50.09,5.2,5.22,5.13,5.11,63.96,includes queueing; use N=1,40.87,40.58,41.02,0.951,147132,31.4,0.768,,,0
+kimi-dev-72b (w4a16),short_chat,16,80,5,0,56.0,256.0,1.835,1.936,1.961,1.964,51.64,5.12,5.13,5.01,5.0,34.47,includes queueing; use N=1,79.3,79.2,79.5,0.923,285480,38.97,0.491,,,0
+kimi-dev-72b (w4a16),short_chat,32,96,3,0,56.0,256.0,3.565,3.631,3.653,3.654,55.15,4.94,4.95,4.94,4.75,16.12,includes queueing; use N=1,148.52,148.34,148.83,0.864,534672,48.22,0.325,,,0
+kimi-dev-72b (w4a16),long_context_prefill,1,5,5,0,2871.0,256.0,7.794,7.752,7.956,7.956,56.43,5.24,5.24,5.24,5.24,368.45,valid (no queueing),4.54,4.53,4.54,1.0,16344,38.59,8.506,,,0
+kimi-dev-72b (w4a16),long_context_prefill,2,10,5,0,2871.0,256.0,14.078,12.599,15.631,15.631,65.73,4.94,4.8,4.8,4.8,206.39,includes queueing; use N=1,7.78,7.77,7.78,0.857,28008,41.88,5.385,,,0
+kimi-dev-72b (w4a16),long_context_prefill,4,20,5,0,2871.0,256.0,22.341,17.498,31.116,31.117,83.25,4.25,3.89,3.59,3.59,149.2,includes queueing; use N=1,12.24,12.24,12.25,0.674,44064,48.73,3.98,,,0
+kimi-dev-72b (w4a16),coding,1,5,5,0,99.0,256.0,0.398,0.396,0.405,0.405,48.29,5.33,5.35,5.25,5.25,249.85,valid (no queueing),5.3,5.23,5.34,1.0,19080,31.04,5.855,,,0
+kimi-dev-72b (w4a16),coding,2,10,5,0,100.0,256.0,0.614,0.579,0.803,0.803,48.7,5.3,5.3,5.29,5.29,170.01,includes queueing; use N=1,10.5,10.47,10.54,0.991,37800,30.91,2.944,,,0
+kimi-dev-72b (w4a16),coding,4,20,5,0,100.0,256.0,0.985,1.121,1.126,1.126,49.48,5.26,5.26,5.22,5.22,111.59,includes queueing; use N=1,20.68,20.66,20.72,0.975,74448,31.68,1.532,,,0
+kimi-dev-72b (w4a16),coding,8,40,5,0,100.0,256.0,1.929,2.109,2.114,2.114,51.14,5.18,5.2,5.07,5.07,60.12,includes queueing; use N=1,40.02,40.02,40.04,0.944,144072,34.04,0.851,,,0
+kimi-dev-72b (w4a16),coding,16,80,5,0,100.0,256.0,3.626,3.818,3.85,3.851,53.89,5.07,5.09,4.9,4.88,29.33,includes queueing; use N=1,75.98,75.88,76.08,0.896,273528,41.04,0.54,,,0
+kimi-dev-72b (w4a16),coding,32,96,3,0,100.0,256.0,6.271,6.105,7.529,7.531,59.38,4.8,4.79,4.79,4.41,17.58,includes queueing; use N=1,137.59,137.42,137.69,0.811,495324,50.68,0.368,,,0

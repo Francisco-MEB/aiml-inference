@@ -1,0 +1,35 @@
+{
+  "run_id": "20261202T022219Z_promaxgb10-2c9c_0dacc2db",
+  "phases": [
+    {
+      "phase": "idle_baseline",
+      "start_unix": 1796178140.008,
+      "end_unix": 1796178150.009,
+      "seconds": 10.0
+    },
+    {
+      "phase": "pull_verify",
+      "start_unix": 1796178150.009,
+      "end_unix": 1796178150.033,
+      "seconds": 0.0
+    },
+    {
+      "phase": "speed:kimi-linear-48b-a3b",
+      "start_unix": 1796178150.117,
+      "end_unix": 1796178156.121,
+      "seconds": 6.0
+    }
+  ],
+  "models": [
+    {
+      "key": "kimi-linear-48b-a3b",
+      "tag": "cyankiwi/Kimi-Linear-48B-A3B-Instruct-AWQ-4bit",
+      "fits_gpu": false,
+      "server_error": "packages/vllm/tokenizers/registry.py\", line 278, in get_tokenizer\n    tokenizer = tokenizer_cls_.from_pretrained(tokenizer_name, *args, **kwargs)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jcarte25/aiml-inference/serving/vllm/.venv/lib/python3.12/site-packages/vllm/tokenizers/hf.py\", line 183, in from_pretrained\n    tokenizer = AutoTokenizer.from_pretrained(\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jcarte25/aiml-inference/serving/vllm/.venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py\", line 938, in from_pretrained\n    tokenizer_class = get_class_from_dynamic_module(class_ref, pretrained_model_name_or_path, **kwargs)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jcarte25/aiml-inference/serving/vllm/.venv/lib/python3.12/site-packages/transformers/dynamic_module_utils.py\", line 622, in get_class_from_dynamic_module\n    return get_class_in_module(class_name, final_module, force_reload=force_download)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/jcarte25/aiml-inference/serving/vllm/.venv/lib/python3.12/site-packages/transformers/dynamic_module_utils.py\", line 309, in get_class_in_module\n    module_spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 999, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/home/jcarte25/.cache/huggingface/modules/transformers_modules/_50cc9c376c3440e8cc465f1274304f903319a9f1/63d1857ee6b4f277/tokenization_kimi.py\", line 19, in <module>\n    from transformers.models.gpt2.tokenization_gpt2 import bytes_to_unicode\nImportError: cannot import name 'bytes_to_unicode' from 'transformers.models.gpt2.tokenization_gpt2' (/home/jcarte25/aiml-inference/serving/vllm/.venv/lib/python3.12/site-packages/transformers/models/gpt2/tokenization_gpt2.py)"
+    }
+  ],
+  "quality": [],
+  "models_skipped": [],
+  "servers": [],
+  "total_seconds": 17
+}

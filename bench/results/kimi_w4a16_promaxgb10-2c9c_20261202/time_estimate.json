@@ -1,0 +1,196 @@
+{
+  "source": "this machine's calibration runs",
+  "high_factor": 2.0,
+  "modes": {
+    "stop": {
+      "total_s": 3785,
+      "models": {
+        "moonlight-16b-a3b": {
+          "levels": [],
+          "stops_after": {},
+          "unknown": true,
+          "seconds": 0
+        },
+        "kimi-linear-48b-a3b": {
+          "levels": [],
+          "stops_after": {},
+          "unknown": true,
+          "seconds": 0
+        },
+        "kimi-dev-72b": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "coding"
+              ],
+              "seconds": 1305.3351535782372
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "coding"
+              ],
+              "seconds": 1330.4979414738868
+            },
+            {
+              "users": 32,
+              "workloads": [
+                "short_chat",
+                "coding"
+              ],
+              "seconds": 1148.7324396524732
+            }
+          ],
+          "stops_after": {
+            "long_prefill": 1,
+            "short_chat": 32,
+            "coding": 32
+          },
+          "unknown": false,
+          "seconds": 3784.565534704597
+        }
+      }
+    },
+    "all": {
+      "total_s": 14286,
+      "models": {
+        "moonlight-16b-a3b": {
+          "levels": [],
+          "stops_after": {},
+          "unknown": true,
+          "seconds": 0
+        },
+        "kimi-linear-48b-a3b": {
+          "levels": [],
+          "stops_after": {},
+          "unknown": true,
+          "seconds": 0
+        },
+        "kimi-dev-72b": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 1901.5541895853044
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 2282.773638065128
+            },
+            {
+              "users": 32,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 2147.3658503082274
+            },
+            {
+              "users": 64,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 3062.2925266598045
+            },
+            {
+              "users": 128,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 4892.14587936296
+            }
+          ],
+          "stops_after": {},
+          "unknown": false,
+          "seconds": 14286.132083981425
+        }
+      }
+    },
+    "cap:10": {
+      "total_s": 11648,
+      "models": {
+        "moonlight-16b-a3b": {
+          "levels": [],
+          "stops_after": {},
+          "unknown": true,
+          "seconds": 0
+        },
+        "kimi-linear-48b-a3b": {
+          "levels": [],
+          "stops_after": {},
+          "unknown": true,
+          "seconds": 0
+        },
+        "kimi-dev-72b": {
+          "levels": [
+            {
+              "users": 8,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 1901.5541895853044
+            },
+            {
+              "users": 16,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 2120.953080792135
+            },
+            {
+              "users": 32,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 2081.6102432043913
+            },
+            {
+              "users": 64,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 2426.8462626212895
+            },
+            {
+              "users": 128,
+              "workloads": [
+                "short_chat",
+                "long_prefill",
+                "coding"
+              ],
+              "seconds": 3117.318301455087
+            }
+          ],
+          "stops_after": {},
+          "unknown": false,
+          "seconds": 11648.282077658207
+        }
+      }
+    }
+  }
+}

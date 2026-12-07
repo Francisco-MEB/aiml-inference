@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "problems": [],
+  "info": {
+    "gpu_compute_apps": [],
+    "gpu": "0 %, 6.82 W, 57",
+    "busy_foreign_processes": [],
+    "foreign_inference_servers": [],
+    "ollama_11434_loaded": [],
+    "mem_total_gib": 121.6,
+    "mem_available_gib": 116.3,
+    "loadavg": [
+      0.70361328125,
+      0.83984375,
+      0.67041015625
+    ],
+    "foreign_cpu_pct_now": 7.7,
+    "who": [
+      "fborlong pts/1        2026-11-17 20:58 (tmux(186582).%2)",
+      "aiml_club seat0        2026-11-13 19:03 (login screen)",
+      "aiml_club :1           2026-11-13 19:03 (:1)",
+      "fborlong pts/11       2026-11-16 00:17 (tmux(186582).%0)",
+      "fborlong pts/6        2026-11-17 00:43 (tmux(186582).%1)",
+      "splayfor pts/12       2026-11-20 15:55 (tmux(1147184).%0)",
+      "splayfor pts/16       2026-11-20 15:55 (tmux(1147184).%2)",
+      "jcarte25 pts/10       2026-12-02 17:37 (10.24.50.249)",
+      "jcarte25 pts/9        2026-12-02 01:49 (tmux(174247).%0)"
+    ]
+  }
+}

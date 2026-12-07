@@ -1,0 +1,166 @@
+{
+  "protocol": "aiml-bench/2.0",
+  "study": {
+    "id": "kimi_w4a16_promaxgb10-2c9c_20261202",
+    "member": "jcarte25",
+    "machine": "promaxgb10-2c9c",
+    "hardware": "NVIDIA GB10, 122 GiB unified memory",
+    "family": "kimi",
+    "notes": "Kimi K2 and K3 (~1T parameters) fit no single club machine; the study uses Moonlight 16B-A3B, Kimi-Linear 48B-A3B and Kimi-Dev 72B (a coding model). No vendor quantized builds exist for these, so the Dell study is community W4A16 (a deviation) and the Mac study MLX 4-bit, the one format all three have. Moonlight's config stops at 8,192 tokens, below the quality phase's 16,384-token context (protocol section 7), so vLLM gets --hf-overrides to raise max_position_embeddings to 16384. It has no RoPE scaling: an answer that runs past 8,192 tokens goes beyond its trained length, and its score shows that.",
+    "left_out": []
+  },
+  "quantization": "w4a16",
+  "backend": {
+    "type": "vllm",
+    "host": "127.0.0.1",
+    "port": 8100
+  },
+  "server": {
+    "vllm_project": "serving/vllm",
+    "mlx_project": "serving/mlx",
+    "startup_timeout_s": 1800
+  },
+  "models": [
+    {
+      "key": "kimi-linear-48b-a3b",
+      "label": "Kimi-Linear 48B A3B Instruct",
+      "size_class": "medium",
+      "arch": "moe",
+      "params_b": 48.0,
+      "active_params_b": 3.0,
+      "tag": "cyankiwi/Kimi-Linear-48B-A3B-Instruct-AWQ-4bit",
+      "repo": "cyankiwi/Kimi-Linear-48B-A3B-Instruct-AWQ-4bit",
+      "revision": "50cc9c376c3440e8cc465f1274304f903319a9f1",
+      "quantization": "w4a16",
+      "weight_format": "compressed-tensors",
+      "bits_per_weight": 5.09,
+      "model_blob_gb": 30.53,
+      "gated": false,
+      "download_exclude": [
+        "*/*"
+      ],
+      "server_args": [
+        "--trust-remote-code"
+      ],
+      "chat_template_kwargs": {},
+      "extra_body": {},
+      "thinking_off": "no reasoning mode (unverified for Kimi-Dev; the thinking probe records what comes back)",
+      "thinking_cannot_disable": false,
+      "weight_files": {
+        "model-00001-of-00007.safetensors": {
+          "sha256": "c8df10150106668d99e963459dde01a4b7220182e8cac4c89cbfaa357ac532bc",
+          "size": 4999923056
+        },
+        "model-00002-of-00007.safetensors": {
+          "sha256": "6ce28ca2c2c4989bb8920d4161b2e510ecc851b76d707d5ac39813fe5642e396",
+          "size": 5000490864
+        },
+        "model-00003-of-00007.safetensors": {
+          "sha256": "d4a54b30d007e4c41d053fa575a16c58222444ffc4f69933139c9774ef5243d8",
+          "size": 5000367704
+        },
+        "model-00004-of-00007.safetensors": {
+          "sha256": "f35748c5c8bfcbfe970f34897004ce17ca5f9d7eeae192088e7c96492f7d19c9",
+          "size": 5000501200
+        },
+        "model-00005-of-00007.safetensors": {
+          "sha256": "570347383d8f33792bf1342328c0b457dbf561921968c54761dc98a7d1989cca",
+          "size": 5000369848
+        },
+        "model-00006-of-00007.safetensors": {
+          "sha256": "9424715f117eb3b3a087e309c1b328ba0781f6fff35c30bd6e838c3327e4b41d",
+          "size": 4775872992
+        },
+        "model-00007-of-00007.safetensors": {
+          "sha256": "f48b38d4babdd612596f419fbf64f1551d94d47098a008637720dc3c276b9d5e",
+          "size": 754974848
+        }
+      }
+    }
+  ],
+  "request": {
+    "temperature": 0,
+    "max_tokens": 256,
+    "thinking": "off",
+    "cache_busting": "each request's user message starts with a deterministic 8-hex nonce so the server's prompt cache cannot skip prefill",
+    "timeout_s": 1800
+  },
+  "sweep": {
+    "concurrency_levels": [
+      1
+    ],
+    "reps": 5,
+    "reps_from_32_users": 3,
+    "warmup_max_tokens": 16,
+    "warmup_all_slots": true,
+    "idle_baseline_s": 10
+  },
+  "thresholds": {
+    "p95_ttft_s_max": 2.0,
+    "decode_tps_min": 10.0,
+    "decode_stat": "median",
+    "decode_stats": [
+      "median",
+      "mean",
+      "p05",
+      "min"
+    ],
+    "scenarios": [
+      {
+        "name": "interactive",
+        "p95_ttft_s_max": 2.0,
+        "decode_tps_min": 10.0
+      },
+      {
+        "name": "relaxed",
+        "p95_ttft_s_max": 5.0,
+        "decode_tps_min": 5.0
+      },
+      {
+        "name": "strict",
+        "p95_ttft_s_max": 1.0,
+        "decode_tps_min": 20.0
+      }
+    ]
+  },
+  "run": {
+    "time_budget_hours": 24
+  },
+  "prompts": {
+    "path": "prompts/prompts_v1.jsonl",
+    "sha256": "5c7772860192c2ae65e360358407585aca613810ddfa05687ff67b5b7a8e199d"
+  },
+  "power": {
+    "interval_s": 1,
+    "source": "nvidia-smi power.draw on NVIDIA (GPU only; unified memory and CPU are not included, so use the wall meter for system power). Not recorded on Macs in 2.0."
+  },
+  "quality": {
+    "enabled": true,
+    "tasks": [
+      "mmlu_pro",
+      "gpqa_diamond_cot_zeroshot",
+      "ifeval",
+      "gsm8k_cot_zeroshot",
+      "humaneval_chat",
+      "aime25"
+    ],
+    "limits": {
+      "mmlu_pro": 100
+    },
+    "gated_tasks": [
+      "gpqa_diamond_cot_zeroshot"
+    ],
+    "code_exec_tasks": [
+      "humaneval_chat"
+    ],
+    "allow_code_execution": true,
+    "num_concurrent": 32,
+    "slots": 32,
+    "context": 16384,
+    "max_gen_toks": 4096,
+    "include_path": "lm_eval_tasks",
+    "gen_kwargs": "temperature=0"
+  },
+  "quantization_publisher": "cyankiwi / Neural Magic (community)",
+  "quantization_deviation": "community quantization, no vendor quantized build exists"
+}

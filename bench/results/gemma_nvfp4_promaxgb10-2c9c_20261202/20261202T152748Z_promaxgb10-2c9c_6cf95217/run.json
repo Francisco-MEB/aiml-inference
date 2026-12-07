@@ -1,0 +1,117 @@
+{
+  "run_id": "20261202T152748Z_promaxgb10-2c9c_6cf95217",
+  "phases": [
+    {
+      "phase": "idle_baseline",
+      "start_unix": 1796225269.061,
+      "end_unix": 1796225279.062,
+      "seconds": 10.0
+    },
+    {
+      "phase": "pull_verify",
+      "start_unix": 1796225279.062,
+      "end_unix": 1796225279.122,
+      "seconds": 0.1
+    },
+    {
+      "phase": "speed:gemma4-26b-a4b",
+      "start_unix": 1796225279.212,
+      "end_unix": 1796225547.081,
+      "seconds": 267.9
+    }
+  ],
+  "models": [
+    {
+      "key": "gemma4-26b-a4b",
+      "tag": "RedHatAI/gemma-4-26B-A4B-it-NVFP4",
+      "fits_gpu": true,
+      "load_plus_warmup_s": 1.01,
+      "thinking_check": {
+        "pinned_setting": {
+          "reasoning_chars": 0,
+          "content_chars": 231,
+          "error": ""
+        }
+      },
+      "capped": [],
+      "reasoning_chars_total": 0,
+      "errors": 0,
+      "server": {
+        "engine": "vllm",
+        "startup_s": 152.0,
+        "slots": 4,
+        "context": 4096,
+        "engine_version": "0.33.0",
+        "kv_cache_dtype": "auto",
+        "kv_cache_tokens": 2237632,
+        "prefix_caching": "True",
+        "preemptions": 0.0,
+        "prefix_cache_hits": 0.0,
+        "prefix_cache_queries": 0.0,
+        "weights_loaded_gib": 14.8,
+        "kv_cache_available_gib": 85.36,
+        "kv_cache_tokens_logged": 405402,
+        "max_concurrency_logged": 98.98,
+        "model": "gemma4-26b-a4b"
+      },
+      "server_after": {
+        "kv_cache_dtype": "auto",
+        "kv_cache_tokens": 2237632,
+        "prefix_caching": "True",
+        "preemptions": 0.0,
+        "prefix_cache_hits": 0.0,
+        "prefix_cache_queries": 60128.0
+      }
+    }
+  ],
+  "quality": [],
+  "models_skipped": [],
+  "servers": [
+    {
+      "engine": "vllm",
+      "startup_s": 152.0,
+      "slots": 4,
+      "context": 4096,
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "/home/jcarte25/aiml-inference/serving/vllm",
+        "--frozen",
+        "vllm",
+        "serve",
+        "/home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-26B-A4B-it-NVFP4/snapshots/5557756b8dce33ac72f2bd702b11729fdba3b839",
+        "--served-model-name",
+        "RedHatAI/gemma-4-26B-A4B-it-NVFP4",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8100",
+        "--max-num-seqs",
+        "4",
+        "--max-model-len",
+        "4096",
+        "--gpu-memory-utilization",
+        "0.85",
+        "--default-chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--reasoning-parser",
+        "gemma4",
+        "--language-model-only"
+      ],
+      "engine_version": "0.33.0",
+      "kv_cache_dtype": "auto",
+      "kv_cache_tokens": 2237632,
+      "prefix_caching": "True",
+      "preemptions": 0.0,
+      "prefix_cache_hits": 0.0,
+      "prefix_cache_queries": 0.0,
+      "weights_loaded_gib": 14.8,
+      "kv_cache_available_gib": 85.36,
+      "kv_cache_tokens_logged": 405402,
+      "max_concurrency_logged": 98.98,
+      "model": "gemma4-26b-a4b"
+    }
+  ],
+  "total_seconds": 278
+}

@@ -1,0 +1,102 @@
+section,parameter,value,note
+DEVIATION,Quantization,"community quantization, no vendor quantized build exists",build publisher: cyankiwi / Neural Magic (community)
+Protocol,version,aiml-bench/2.0,bench/benchmark-protocol.md; results line up only within the same version
+Protocol,study,kimi_w4a16_promaxgb10-2c9c_20261202,"Kimi K2 and K3 (~1T parameters) fit no single club machine; the study uses Moonlight 16B-A3B, Kimi-Linear 48B-A3B and Kimi-Dev 72B (a coding model). No vendor quantized builds exist for these, so the Dell study is community W4A16 (a deviation) and the Mac study MLX 4-bit, the one format all three have. Moonlight's config stops at 8,192 tokens, below the quality phase's 16,384-token context (protocol section 7), so vLLM gets --hf-overrides to raise max_position_embeddings to 16384. It has no RoPE scaling: an answer that runs past 8,192 tokens goes beyond its trained length, and its score shows that."
+Protocol,member,jcarte25,
+Protocol,machine,promaxgb10-2c9c,"NVIDIA GB10, 122 GiB unified memory"
+Protocol,QUANTIZATION (study build format),w4a16,compare studies with different quantizations only with this in mind; publisher cyankiwi / Neural Magic (community)
+Run,run_id,combined,
+Run,timestamp_utc,2026-12-02T02:46:31+00:00,
+Run,total run time (min),594.4,
+Run,git_commit,a48df2131088024276acdab3f25da210f489217a,"branch main, uncommitted changes: False"
+Run,config file,bench/configs/kimi_w4a16_promaxgb10-2c9c_20261202.json,
+Run,config_sha256,0dacc2db482e1c51c52a6284b726ef206dd076f117710b1a680e4e6c49442865,hash of the pinned config before overrides
+Run,command-line overrides,see merged_from: one entry per source run,anything listed here differs from the pinned config
+Run,models run,kimi-dev-72b (w4a16),
+Run,other GPU processes at start,none,
+Server,engine,vllm,
+Server,parallel slots (= users),varies by run: see merged_from (protocol studies use slots equal to the number of simultaneous users at each level),server restarted per level
+Server,kimi-dev-72b speed: version,0.33.0,ready in 346.1 s
+Server,kimi-dev-72b speed: command,uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--cyankiwi--Kimi-Dev-72B-AWQ-4bit/snapshots/d2c89703b80697378b8b94e699b7b58835e3fe6e --served-model-name cyankiwi/Kimi-Dev-72B-AWQ-4bit --host 127.0.0.1 --port 8100 --max-num-seqs 1 --max-model-len 4096 --gpu-memory-utilization 0.85 --trust-remote-code,every server flag; the rest are engine defaults
+Server,kimi-dev-72b speed: kv_cache_dtype,auto,
+Server,kimi-dev-72b speed: kv_cache_tokens,185712,
+Server,kimi-dev-72b speed: kv_cache_tokens_logged,185712,
+Server,kimi-dev-72b speed: weights_loaded_gib,41.7,
+Server,kimi-dev-72b speed: kv_cache_available_gib,56.68,
+Server,kimi-dev-72b speed: max_concurrency_logged,45.34,
+Server,kimi-dev-72b speed: prefix_caching,True,
+Server,kimi-dev-72b speed: version,0.33.0,ready in 280.1 s
+Server,kimi-dev-72b speed: command,uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--cyankiwi--Kimi-Dev-72B-AWQ-4bit/snapshots/d2c89703b80697378b8b94e699b7b58835e3fe6e --served-model-name cyankiwi/Kimi-Dev-72B-AWQ-4bit --host 127.0.0.1 --port 8100 --max-num-seqs 2 --max-model-len 4096 --gpu-memory-utilization 0.85 --trust-remote-code,every server flag; the rest are engine defaults
+Server,kimi-dev-72b speed: kv_cache_dtype,auto,
+Server,kimi-dev-72b speed: kv_cache_tokens,187136,
+Server,kimi-dev-72b speed: kv_cache_tokens_logged,187136,
+Server,kimi-dev-72b speed: weights_loaded_gib,41.7,
+Server,kimi-dev-72b speed: kv_cache_available_gib,57.11,
+Server,kimi-dev-72b speed: max_concurrency_logged,45.69,
+Server,kimi-dev-72b speed: prefix_caching,True,
+Server,kimi-dev-72b speed: version,0.33.0,ready in 276.1 s
+Server,kimi-dev-72b speed: command,uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--cyankiwi--Kimi-Dev-72B-AWQ-4bit/snapshots/d2c89703b80697378b8b94e699b7b58835e3fe6e --served-model-name cyankiwi/Kimi-Dev-72B-AWQ-4bit --host 127.0.0.1 --port 8100 --max-num-seqs 4 --max-model-len 4096 --gpu-memory-utilization 0.85 --trust-remote-code,every server flag; the rest are engine defaults
+Server,kimi-dev-72b speed: kv_cache_dtype,auto,
+Server,kimi-dev-72b speed: kv_cache_tokens,187312,
+Server,kimi-dev-72b speed: kv_cache_tokens_logged,187312,
+Server,kimi-dev-72b speed: weights_loaded_gib,41.7,
+Server,kimi-dev-72b speed: kv_cache_available_gib,57.17,
+Server,kimi-dev-72b speed: max_concurrency_logged,45.73,
+Server,kimi-dev-72b speed: prefix_caching,True,
+Server,kimi-dev-72b speed: version,0.33.0,ready in 274.1 s
+Server,kimi-dev-72b speed: command,uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--cyankiwi--Kimi-Dev-72B-AWQ-4bit/snapshots/d2c89703b80697378b8b94e699b7b58835e3fe6e --served-model-name cyankiwi/Kimi-Dev-72B-AWQ-4bit --host 127.0.0.1 --port 8100 --max-num-seqs 8 --max-model-len 4096 --gpu-memory-utilization 0.85 --trust-remote-code,every server flag; the rest are engine defaults
+Server,kimi-dev-72b speed: kv_cache_dtype,auto,
+Server,kimi-dev-72b speed: kv_cache_tokens,186864,
+Server,kimi-dev-72b speed: kv_cache_tokens_logged,186864,
+Server,kimi-dev-72b speed: weights_loaded_gib,41.7,
+Server,kimi-dev-72b speed: kv_cache_available_gib,57.03,
+Server,kimi-dev-72b speed: max_concurrency_logged,45.62,
+Server,kimi-dev-72b speed: prefix_caching,True,
+Server,kimi-dev-72b speed: version,0.33.0,ready in 274.1 s
+Server,kimi-dev-72b speed: command,uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--cyankiwi--Kimi-Dev-72B-AWQ-4bit/snapshots/d2c89703b80697378b8b94e699b7b58835e3fe6e --served-model-name cyankiwi/Kimi-Dev-72B-AWQ-4bit --host 127.0.0.1 --port 8100 --max-num-seqs 16 --max-model-len 4096 --gpu-memory-utilization 0.85 --trust-remote-code,every server flag; the rest are engine defaults
+Server,kimi-dev-72b speed: kv_cache_dtype,auto,
+Server,kimi-dev-72b speed: kv_cache_tokens,185216,
+Server,kimi-dev-72b speed: kv_cache_tokens_logged,185216,
+Server,kimi-dev-72b speed: weights_loaded_gib,41.7,
+Server,kimi-dev-72b speed: kv_cache_available_gib,56.53,
+Server,kimi-dev-72b speed: max_concurrency_logged,45.22,
+Server,kimi-dev-72b speed: prefix_caching,True,
+Server,kimi-dev-72b speed: version,0.33.0,ready in 276.1 s
+Server,kimi-dev-72b speed: command,uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--cyankiwi--Kimi-Dev-72B-AWQ-4bit/snapshots/d2c89703b80697378b8b94e699b7b58835e3fe6e --served-model-name cyankiwi/Kimi-Dev-72B-AWQ-4bit --host 127.0.0.1 --port 8100 --max-num-seqs 32 --max-model-len 4096 --gpu-memory-utilization 0.85 --trust-remote-code,every server flag; the rest are engine defaults
+Server,kimi-dev-72b speed: kv_cache_dtype,auto,
+Server,kimi-dev-72b speed: kv_cache_tokens,186592,
+Server,kimi-dev-72b speed: kv_cache_tokens_logged,186592,
+Server,kimi-dev-72b speed: weights_loaded_gib,41.7,
+Server,kimi-dev-72b speed: kv_cache_available_gib,56.95,
+Server,kimi-dev-72b speed: max_concurrency_logged,45.55,
+Server,kimi-dev-72b speed: prefix_caching,True,
+Request,temperature,0,
+Request,max_tokens,256,
+Request,thinking,off,
+Request,cache_busting,each request's user message starts with a deterministic 8-hex nonce so the server's prompt cache cannot skip prefill,
+Request,timeout_s,1800,
+Sweep,concurrency_levels,1 2 4 8 16 32,
+Sweep,reps,5,batches per level; a batch is N simultaneous requests
+Sweep,warmup_max_tokens,16,warm-up is discarded
+Sweep,warmup_all_slots,True,one discarded batch at the highest level
+Sweep,order,"per model: load, warm-up, each prompt x each level x reps, unload",
+Prompts,file,prompts/prompts_v1.jsonl,
+Prompts,sha256,5c7772860192c2ae65e360358407585aca613810ddfa05687ff67b5b7a8e199d,
+Thresholds,pinned rule,"p95 TTFT <= 2.0 s and median per-request decode >= 10.0 tok/s, 0 errors",
+Thresholds,scenario: interactive,"p95 TTFT <= 2.0 s, decode >= 10.0 tok/s",
+Thresholds,scenario: relaxed,"p95 TTFT <= 5.0 s, decode >= 5.0 tok/s",
+Thresholds,scenario: strict,"p95 TTFT <= 1.0 s, decode >= 20.0 tok/s",
+Thresholds,decode statistics reported,"median, mean, p05, min",p05 = the slowest 5% of requests are below this
+Thresholds,capacity definition,"highest tested level that passes, with every lower level passing too",
+Quantization,all models,w4a16,
+Model,cyankiwi/Kimi-Dev-72B-AWQ-4bit,revision d2c89703b80697378b8b94e699b7b58835e3fe6e,9 weight files verified against pinned sha256: True (rehashed: False)
+Thinking check,cyankiwi/Kimi-Dev-72B-AWQ-4bit: pinned_setting,"reasoning chars 0, answer chars 271",discarded 64-token probe; reasoning chars > 0 means thinking was on
+Power,source,"nvidia-smi power.draw on NVIDIA (GPU only; unified memory and CPU are not included, so use the wall meter for system power). Not recorded on Macs in 2.0.",
+Power,interval_s,1,
+Power,idle GPU power (W),3.84,mean over the idle baseline before loading
+Power,wall meter,not provided,wall_meter_w column is empty until --wall-csv is given
+Quality,tasks,"aime25, gpqa_diamond_cot_zeroshot, gsm8k_cot_zeroshot, humaneval_chat, ifeval, mmlu_pro",
+Quality,limit per task,per run: mmlu_pro+gpqa_diamond_cot_zeroshot+ifeval+gsm8k_cot_zeroshot+humaneval_chat+aime25=None,
+Quality,gen_kwargs,temperature=0,
+Quality,quality server,"32 slots, context 16384, max_gen_toks 4096",server restarted for the quality phase
+Quality,lm-eval version,0.4.13,

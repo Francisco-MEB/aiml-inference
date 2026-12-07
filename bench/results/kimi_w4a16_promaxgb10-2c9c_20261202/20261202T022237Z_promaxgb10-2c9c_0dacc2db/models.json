@@ -1,0 +1,23 @@
+[
+  {
+    "key": "kimi-linear-48b-a3b",
+    "tag": "cyankiwi/Kimi-Linear-48B-A3B-Instruct-AWQ-4bit",
+    "repo": "cyankiwi/Kimi-Linear-48B-A3B-Instruct-AWQ-4bit",
+    "revision": "50cc9c376c3440e8cc465f1274304f903319a9f1",
+    "pinned_weight_files": 7,
+    "ok": true,
+    "checks": {
+      "model-00001-of-00007.safetensors": true,
+      "model-00002-of-00007.safetensors": true,
+      "model-00003-of-00007.safetensors": true,
+      "model-00004-of-00007.safetensors": true,
+      "model-00005-of-00007.safetensors": true,
+      "model-00006-of-00007.safetensors": true,
+      "model-00007-of-00007.safetensors": true
+    },
+    "missing": [],
+    "size_bytes": 30532500512,
+    "snapshot": "/home/jcarte25/aiml-inference/models/dell/models--cyankiwi--Kimi-Linear-48B-A3B-Instruct-AWQ-4bit/snapshots/50cc9c376c3440e8cc465f1274304f903319a9f1",
+    "rehashed": false
+  }
+]

@@ -1,0 +1,475 @@
+{
+  "run_id": "20261202T180652Z_promaxgb10-2c9c_6cf95217",
+  "phases": [
+    {
+      "phase": "idle_baseline",
+      "start_unix": 1796234812.516,
+      "end_unix": 1796234822.516,
+      "seconds": 10.0
+    },
+    {
+      "phase": "pull_verify",
+      "start_unix": 1796234822.516,
+      "end_unix": 1796234822.542,
+      "seconds": 0.0
+    },
+    {
+      "phase": "quality:gemma4-12b",
+      "start_unix": 1796234822.624,
+      "end_unix": 1796239091.83,
+      "seconds": 4269.2
+    }
+  ],
+  "models": [],
+  "quality": [
+    {
+      "model_key": "gemma4-12b",
+      "model_tag": "RedHatAI/gemma-4-12B-it-NVFP4",
+      "limit": null,
+      "limits": {
+        "mmlu_pro": 100
+      },
+      "tasks_requested": [
+        "mmlu_pro",
+        "gpqa_diamond_cot_zeroshot",
+        "ifeval",
+        "gsm8k_cot_zeroshot",
+        "humaneval_chat",
+        "aime25"
+      ],
+      "tasks_skipped": [],
+      "gen_kwargs": "temperature=0,max_gen_toks=4096",
+      "commands": [
+        [
+          "/home/jcarte25/aiml-inference/.venv/bin/python",
+          "/home/jcarte25/aiml-inference/bench/harness/lm_eval_bench.py",
+          "run",
+          "--model",
+          "bench-chat-completions",
+          "--model_args",
+          "model=RedHatAI/gemma-4-12B-it-NVFP4,base_url=http://127.0.0.1:8100/v1/chat/completions,num_concurrent=32,tokenized_requests=False,max_retries=3,timeout=3600",
+          "--tasks",
+          "mmlu_pro",
+          "--apply_chat_template",
+          "--gen_kwargs",
+          "temperature=0,max_gen_toks=4096",
+          "--output_path",
+          "/home/jcarte25/aiml-inference/bench/results/gemma_nvfp4_promaxgb10-2c9c_20261202/20261202T180652Z_promaxgb10-2c9c_6cf95217/lm_eval/gemma4-12b",
+          "--log_samples",
+          "--limit",
+          "100",
+          "--include_path",
+          "/home/jcarte25/aiml-inference/bench/lm_eval_tasks"
+        ],
+        [
+          "/home/jcarte25/aiml-inference/.venv/bin/python",
+          "/home/jcarte25/aiml-inference/bench/harness/lm_eval_bench.py",
+          "run",
+          "--model",
+          "bench-chat-completions",
+          "--model_args",
+          "model=RedHatAI/gemma-4-12B-it-NVFP4,base_url=http://127.0.0.1:8100/v1/chat/completions,num_concurrent=32,tokenized_requests=False,max_retries=3,timeout=3600",
+          "--tasks",
+          "gpqa_diamond_cot_zeroshot,ifeval,gsm8k_cot_zeroshot,humaneval_chat,aime25",
+          "--apply_chat_template",
+          "--gen_kwargs",
+          "temperature=0,max_gen_toks=4096",
+          "--output_path",
+          "/home/jcarte25/aiml-inference/bench/results/gemma_nvfp4_promaxgb10-2c9c_20261202/20261202T180652Z_promaxgb10-2c9c_6cf95217/lm_eval/gemma4-12b",
+          "--log_samples",
+          "--include_path",
+          "/home/jcarte25/aiml-inference/bench/lm_eval_tasks",
+          "--confirm_run_unsafe_code"
+        ]
+      ],
+      "results": [
+        {
+          "task": "mmlu_pro_biology",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_biology",
+          "metric": "exact_match,custom-extract",
+          "value": 0.86,
+          "n": 100,
+          "stderr": 0.034873508801977704
+        },
+        {
+          "task": "mmlu_pro_business",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_business",
+          "metric": "exact_match,custom-extract",
+          "value": 0.8,
+          "n": 100,
+          "stderr": 0.04020151261036845
+        },
+        {
+          "task": "mmlu_pro_chemistry",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_chemistry",
+          "metric": "exact_match,custom-extract",
+          "value": 0.73,
+          "n": 100,
+          "stderr": 0.044619604333847394
+        },
+        {
+          "task": "mmlu_pro_computer_science",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_computer_science",
+          "metric": "exact_match,custom-extract",
+          "value": 0.82,
+          "n": 100,
+          "stderr": 0.03861229196653694
+        },
+        {
+          "task": "mmlu_pro_economics",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_economics",
+          "metric": "exact_match,custom-extract",
+          "value": 0.79,
+          "n": 100,
+          "stderr": 0.040936018074033256
+        },
+        {
+          "task": "mmlu_pro_engineering",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_engineering",
+          "metric": "exact_match,custom-extract",
+          "value": 0.64,
+          "n": 100,
+          "stderr": 0.048241815132442176
+        },
+        {
+          "task": "mmlu_pro_health",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_health",
+          "metric": "exact_match,custom-extract",
+          "value": 0.66,
+          "n": 100,
+          "stderr": 0.04760952285695238
+        },
+        {
+          "task": "mmlu_pro_history",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_history",
+          "metric": "exact_match,custom-extract",
+          "value": 0.62,
+          "n": 100,
+          "stderr": 0.04878317312145633
+        },
+        {
+          "task": "mmlu_pro_law",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_law",
+          "metric": "exact_match,custom-extract",
+          "value": 0.54,
+          "n": 100,
+          "stderr": 0.05009082659620332
+        },
+        {
+          "task": "mmlu_pro_math",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_math",
+          "metric": "exact_match,custom-extract",
+          "value": 0.91,
+          "n": 100,
+          "stderr": 0.028762349126466125
+        },
+        {
+          "task": "mmlu_pro_other",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_other",
+          "metric": "exact_match,custom-extract",
+          "value": 0.55,
+          "n": 100,
+          "stderr": 0.049999999999999996
+        },
+        {
+          "task": "mmlu_pro_philosophy",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_philosophy",
+          "metric": "exact_match,custom-extract",
+          "value": 0.63,
+          "n": 100,
+          "stderr": 0.048523658709391
+        },
+        {
+          "task": "mmlu_pro_physics",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_physics",
+          "metric": "exact_match,custom-extract",
+          "value": 0.83,
+          "n": 100,
+          "stderr": 0.03775251680686371
+        },
+        {
+          "task": "mmlu_pro_psychology",
+          "metric": "sample_len",
+          "value": 100,
+          "n": 100,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro_psychology",
+          "metric": "exact_match,custom-extract",
+          "value": 0.73,
+          "n": 100,
+          "stderr": 0.0446196043338474
+        },
+        {
+          "task": "mmlu_pro",
+          "metric": "sample_len",
+          "value": 1400,
+          "n": null,
+          "stderr": null
+        },
+        {
+          "task": "mmlu_pro",
+          "metric": "exact_match,custom-extract",
+          "value": 0.7221428571428572,
+          "n": null,
+          "stderr": 0.011643231166364579
+        },
+        {
+          "task": "gpqa_diamond_cot_zeroshot",
+          "metric": "sample_len",
+          "value": 198,
+          "n": 198,
+          "stderr": null
+        },
+        {
+          "task": "gpqa_diamond_cot_zeroshot",
+          "metric": "exact_match,strict-match",
+          "value": 0.0,
+          "n": 198,
+          "stderr": 0.0
+        },
+        {
+          "task": "gpqa_diamond_cot_zeroshot",
+          "metric": "exact_match,flexible-extract",
+          "value": 0.5656565656565656,
+          "n": 198,
+          "stderr": 0.03531505879359183
+        },
+        {
+          "task": "ifeval",
+          "metric": "sample_len",
+          "value": 541,
+          "n": 541,
+          "stderr": null
+        },
+        {
+          "task": "ifeval",
+          "metric": "prompt_level_strict_acc,none",
+          "value": 0.8798521256931608,
+          "n": 541,
+          "stderr": 0.013991555826864732
+        },
+        {
+          "task": "ifeval",
+          "metric": "inst_level_strict_acc,none",
+          "value": 0.9160671462829736,
+          "n": 541,
+          "stderr": "N/A"
+        },
+        {
+          "task": "ifeval",
+          "metric": "prompt_level_loose_acc,none",
+          "value": 0.9131238447319778,
+          "n": 541,
+          "stderr": 0.012120436438929382
+        },
+        {
+          "task": "ifeval",
+          "metric": "inst_level_loose_acc,none",
+          "value": 0.9412470023980816,
+          "n": 541,
+          "stderr": "N/A"
+        },
+        {
+          "task": "gsm8k_cot_zeroshot",
+          "metric": "sample_len",
+          "value": 1319,
+          "n": 1319,
+          "stderr": null
+        },
+        {
+          "task": "gsm8k_cot_zeroshot",
+          "metric": "exact_match,strict-match",
+          "value": 0.0,
+          "n": 1319,
+          "stderr": 0.0
+        },
+        {
+          "task": "gsm8k_cot_zeroshot",
+          "metric": "exact_match,flexible-extract",
+          "value": 0.846095526914329,
+          "n": 1319,
+          "stderr": 0.009939799304049023
+        },
+        {
+          "task": "humaneval_chat",
+          "metric": "sample_len",
+          "value": 164,
+          "n": 164,
+          "stderr": null
+        },
+        {
+          "task": "humaneval_chat",
+          "metric": "pass@1,extract_code",
+          "value": 0.9451219512195121,
+          "n": 164,
+          "stderr": 0.017838135295290616
+        },
+        {
+          "task": "aime25",
+          "metric": "sample_len",
+          "value": 30,
+          "n": 30,
+          "stderr": null
+        },
+        {
+          "task": "aime25",
+          "metric": "exact_match,none",
+          "value": 0.0,
+          "n": 30,
+          "stderr": 0.0
+        }
+      ],
+      "returncode": 0,
+      "lm_eval_version": "0.4.13",
+      "server": {
+        "engine": "vllm",
+        "startup_s": 148.0,
+        "slots": 32,
+        "context": 16384,
+        "engine_version": "0.33.0",
+        "kv_cache_dtype": "auto",
+        "kv_cache_tokens": 1500192,
+        "prefix_caching": "True",
+        "preemptions": 0.0,
+        "prefix_cache_hits": 0.0,
+        "prefix_cache_queries": 0.0,
+        "weights_loaded_gib": 8.29,
+        "kv_cache_available_gib": 91.57,
+        "kv_cache_tokens_logged": 825468,
+        "max_concurrency_logged": 50.38,
+        "model": "gemma4-12b",
+        "phase": "quality"
+      }
+    }
+  ],
+  "models_skipped": [],
+  "servers": [
+    {
+      "engine": "vllm",
+      "startup_s": 148.0,
+      "slots": 32,
+      "context": 16384,
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "/home/jcarte25/aiml-inference/serving/vllm",
+        "--frozen",
+        "vllm",
+        "serve",
+        "/home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-12B-it-NVFP4/snapshots/8965ad1c93dccb43e05e7882d98f2d32c0dd434d",
+        "--served-model-name",
+        "RedHatAI/gemma-4-12B-it-NVFP4",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8100",
+        "--max-num-seqs",
+        "32",
+        "--max-model-len",
+        "16384",
+        "--gpu-memory-utilization",
+        "0.85",
+        "--default-chat-template-kwargs",
+        "{\"enable_thinking\":false}",
+        "--reasoning-parser",
+        "gemma4",
+        "--language-model-only"
+      ],
+      "engine_version": "0.33.0",
+      "kv_cache_dtype": "auto",
+      "kv_cache_tokens": 1500192,
+      "prefix_caching": "True",
+      "preemptions": 0.0,
+      "prefix_cache_hits": 0.0,
+      "prefix_cache_queries": 0.0,
+      "weights_loaded_gib": 8.29,
+      "kv_cache_available_gib": 91.57,
+      "kv_cache_tokens_logged": 825468,
+      "max_concurrency_logged": 50.38,
+      "model": "gemma4-12b",
+      "phase": "quality"
+    }
+  ],
+  "total_seconds": 4280
+}

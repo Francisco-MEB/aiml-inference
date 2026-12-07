@@ -1,0 +1,113 @@
+{
+  "run_id": "20261202T040856Z_promaxgb10-2c9c_0dacc2db",
+  "phases": [
+    {
+      "phase": "idle_baseline",
+      "start_unix": 1796184536.268,
+      "end_unix": 1796184546.269,
+      "seconds": 10.0
+    },
+    {
+      "phase": "pull_verify",
+      "start_unix": 1796184546.269,
+      "end_unix": 1796184546.33,
+      "seconds": 0.1
+    },
+    {
+      "phase": "speed:kimi-dev-72b",
+      "start_unix": 1796184546.416,
+      "end_unix": 1796185370.816,
+      "seconds": 824.4
+    }
+  ],
+  "models": [
+    {
+      "key": "kimi-dev-72b",
+      "tag": "cyankiwi/Kimi-Dev-72B-AWQ-4bit",
+      "fits_gpu": true,
+      "load_plus_warmup_s": 3.02,
+      "thinking_check": {
+        "pinned_setting": {
+          "reasoning_chars": 0,
+          "content_chars": 271,
+          "error": ""
+        }
+      },
+      "capped": [],
+      "reasoning_chars_total": 0,
+      "errors": 0,
+      "server": {
+        "engine": "vllm",
+        "startup_s": 274.1,
+        "slots": 16,
+        "context": 4096,
+        "engine_version": "0.33.0",
+        "kv_cache_dtype": "auto",
+        "kv_cache_tokens": 185216,
+        "prefix_caching": "True",
+        "preemptions": 0.0,
+        "prefix_cache_hits": 0.0,
+        "prefix_cache_queries": 0.0,
+        "weights_loaded_gib": 41.7,
+        "kv_cache_available_gib": 56.53,
+        "kv_cache_tokens_logged": 185216,
+        "max_concurrency_logged": 45.22,
+        "model": "kimi-dev-72b"
+      },
+      "server_after": {
+        "kv_cache_dtype": "auto",
+        "kv_cache_tokens": 185216,
+        "prefix_caching": "True",
+        "preemptions": 0.0,
+        "prefix_cache_hits": 2832.0,
+        "prefix_cache_queries": 13440.0
+      }
+    }
+  ],
+  "quality": [],
+  "models_skipped": [],
+  "servers": [
+    {
+      "engine": "vllm",
+      "startup_s": 274.1,
+      "slots": 16,
+      "context": 4096,
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "/home/jcarte25/aiml-inference/serving/vllm",
+        "--frozen",
+        "vllm",
+        "serve",
+        "/home/jcarte25/aiml-inference/models/dell/models--cyankiwi--Kimi-Dev-72B-AWQ-4bit/snapshots/d2c89703b80697378b8b94e699b7b58835e3fe6e",
+        "--served-model-name",
+        "cyankiwi/Kimi-Dev-72B-AWQ-4bit",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8100",
+        "--max-num-seqs",
+        "16",
+        "--max-model-len",
+        "4096",
+        "--gpu-memory-utilization",
+        "0.85",
+        "--trust-remote-code"
+      ],
+      "engine_version": "0.33.0",
+      "kv_cache_dtype": "auto",
+      "kv_cache_tokens": 185216,
+      "prefix_caching": "True",
+      "preemptions": 0.0,
+      "prefix_cache_hits": 0.0,
+      "prefix_cache_queries": 0.0,
+      "weights_loaded_gib": 41.7,
+      "kv_cache_available_gib": 56.53,
+      "kv_cache_tokens_logged": 185216,
+      "max_concurrency_logged": 45.22,
+      "model": "kimi-dev-72b"
+    }
+  ],
+  "total_seconds": 836
+}

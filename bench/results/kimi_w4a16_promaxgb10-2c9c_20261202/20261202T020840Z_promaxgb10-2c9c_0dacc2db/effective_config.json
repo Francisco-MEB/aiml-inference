@@ -1,0 +1,148 @@
+{
+  "protocol": "aiml-bench/2.0",
+  "study": {
+    "id": "kimi_w4a16_promaxgb10-2c9c_20261202",
+    "member": "jcarte25",
+    "machine": "promaxgb10-2c9c",
+    "hardware": "NVIDIA GB10, 122 GiB unified memory",
+    "family": "kimi",
+    "notes": "Kimi K2 and K3 (~1T parameters) fit no single club machine; the study uses Moonlight 16B-A3B, Kimi-Linear 48B-A3B and Kimi-Dev 72B (a coding model). No vendor quantized builds exist for these, so the Dell study is community W4A16 (a deviation) and the Mac study MLX 4-bit, the one format all three have. Moonlight's config stops at 8,192 tokens, below the quality phase's 16,384-token context (protocol section 7), so vLLM gets --hf-overrides to raise max_position_embeddings to 16384. It has no RoPE scaling: an answer that runs past 8,192 tokens goes beyond its trained length, and its score shows that.",
+    "left_out": []
+  },
+  "quantization": "w4a16",
+  "backend": {
+    "type": "vllm",
+    "host": "127.0.0.1",
+    "port": 8100
+  },
+  "server": {
+    "vllm_project": "serving/vllm",
+    "mlx_project": "serving/mlx",
+    "startup_timeout_s": 1800
+  },
+  "models": [
+    {
+      "key": "moonlight-16b-a3b",
+      "label": "Moonlight 16B A3B Instruct",
+      "size_class": "small",
+      "arch": "moe",
+      "params_b": 16.0,
+      "active_params_b": 3.0,
+      "tag": "nm-testing/Moonlight-16B-A3B.w4a16",
+      "repo": "nm-testing/Moonlight-16B-A3B.w4a16",
+      "revision": "71548f52bf1b240d135fbf1481fa843f26fa4e71",
+      "quantization": "w4a16",
+      "weight_format": "compressed-tensors",
+      "bits_per_weight": 4.62,
+      "model_blob_gb": 9.23,
+      "gated": false,
+      "download_exclude": [
+        "*/*"
+      ],
+      "server_args": [
+        "--trust-remote-code",
+        "--hf-overrides",
+        "{\"max_position_embeddings\": 16384}"
+      ],
+      "chat_template_kwargs": {},
+      "extra_body": {},
+      "thinking_off": "no reasoning mode (unverified for Kimi-Dev; the thinking probe records what comes back)",
+      "thinking_cannot_disable": false,
+      "weight_files": {
+        "model-00001-of-00002.safetensors": {
+          "sha256": "2702cdc1466422c64f3a51a0801fca9f6ad5e16dcea62017390944e89760c78e",
+          "size": 5000292520
+        },
+        "model-00002-of-00002.safetensors": {
+          "sha256": "3b459bb034a21100c368d5b05366d016f7ddf584a63cfec9cb7e63a6d86bbeb1",
+          "size": 4232547400
+        }
+      }
+    }
+  ],
+  "request": {
+    "temperature": 0,
+    "max_tokens": 256,
+    "thinking": "off",
+    "cache_busting": "each request's user message starts with a deterministic 8-hex nonce so the server's prompt cache cannot skip prefill",
+    "timeout_s": 1800
+  },
+  "sweep": {
+    "concurrency_levels": [
+      4
+    ],
+    "reps": 5,
+    "reps_from_32_users": 3,
+    "warmup_max_tokens": 16,
+    "warmup_all_slots": true,
+    "idle_baseline_s": 10
+  },
+  "thresholds": {
+    "p95_ttft_s_max": 2.0,
+    "decode_tps_min": 10.0,
+    "decode_stat": "median",
+    "decode_stats": [
+      "median",
+      "mean",
+      "p05",
+      "min"
+    ],
+    "scenarios": [
+      {
+        "name": "interactive",
+        "p95_ttft_s_max": 2.0,
+        "decode_tps_min": 10.0
+      },
+      {
+        "name": "relaxed",
+        "p95_ttft_s_max": 5.0,
+        "decode_tps_min": 5.0
+      },
+      {
+        "name": "strict",
+        "p95_ttft_s_max": 1.0,
+        "decode_tps_min": 20.0
+      }
+    ]
+  },
+  "run": {
+    "time_budget_hours": 24
+  },
+  "prompts": {
+    "path": "prompts/prompts_v1.jsonl",
+    "sha256": "5c7772860192c2ae65e360358407585aca613810ddfa05687ff67b5b7a8e199d"
+  },
+  "power": {
+    "interval_s": 1,
+    "source": "nvidia-smi power.draw on NVIDIA (GPU only; unified memory and CPU are not included, so use the wall meter for system power). Not recorded on Macs in 2.0."
+  },
+  "quality": {
+    "enabled": true,
+    "tasks": [
+      "mmlu_pro",
+      "gpqa_diamond_cot_zeroshot",
+      "ifeval",
+      "gsm8k_cot_zeroshot",
+      "humaneval_chat",
+      "aime25"
+    ],
+    "limits": {
+      "mmlu_pro": 100
+    },
+    "gated_tasks": [
+      "gpqa_diamond_cot_zeroshot"
+    ],
+    "code_exec_tasks": [
+      "humaneval_chat"
+    ],
+    "allow_code_execution": true,
+    "num_concurrent": 32,
+    "slots": 32,
+    "context": 16384,
+    "max_gen_toks": 4096,
+    "include_path": "lm_eval_tasks",
+    "gen_kwargs": "temperature=0"
+  },
+  "quantization_publisher": "cyankiwi / Neural Magic (community)",
+  "quantization_deviation": "community quantization, no vendor quantized build exists"
+}

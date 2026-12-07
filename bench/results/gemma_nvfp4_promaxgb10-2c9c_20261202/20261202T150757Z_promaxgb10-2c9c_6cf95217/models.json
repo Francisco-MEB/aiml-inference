@@ -1,0 +1,17 @@
+[
+  {
+    "key": "gemma4-26b-a4b",
+    "tag": "RedHatAI/gemma-4-26B-A4B-it-NVFP4",
+    "repo": "RedHatAI/gemma-4-26B-A4B-it-NVFP4",
+    "revision": "5557756b8dce33ac72f2bd702b11729fdba3b839",
+    "pinned_weight_files": 1,
+    "ok": true,
+    "checks": {
+      "model.safetensors": true
+    },
+    "missing": [],
+    "size_bytes": 16423500596,
+    "snapshot": "/home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-26B-A4B-it-NVFP4/snapshots/5557756b8dce33ac72f2bd702b11729fdba3b839",
+    "rehashed": true
+  }
+]

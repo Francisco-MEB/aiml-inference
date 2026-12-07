@@ -1,0 +1,267 @@
+section,parameter,value,note
+Protocol,version,aiml-bench/2.0,bench/benchmark-protocol.md; results line up only within the same version
+Protocol,study,gemma_nvfp4_promaxgb10-2c9c_20261202,"On vLLM Gemma runs at NVFP4 (Red Hat builds) by choice although BF16 fits: it puts Gemma in the same 4-bit class as the other families on the Dells and makes the dense 31B usable interactively (~23 GB instead of ~63 GB). Small to large: Gemma 4 12B (dense, a plain parameter count; E4B's 'effective' 4B has no NVFP4 build), 26B-A4B (Google's only MoE) and 31B (Google's largest open model; there is no bigger Gemma MoE). On MLX Gemma prefers 4-bit for the same reason, so the Mac Studio (128 GB) against a GB10 (128 GB) is 4-bit against 4-bit, not BF16 against NVFP4."
+Protocol,member,jcarte25,
+Protocol,machine,promaxgb10-2c9c,"NVIDIA GB10, 122 GiB unified memory"
+Protocol,QUANTIZATION (study build format),nvfp4,compare studies with different quantizations only with this in mind; publisher Red Hat AI
+Run,run_id,combined,
+Run,timestamp_utc,2026-12-02T14:49:25+00:00,
+Run,total run time (min),455.2,
+Run,git_commit,a48df2131088024276acdab3f25da210f489217a,"branch main, uncommitted changes: False"
+Run,config file,bench/configs/gemma_nvfp4_promaxgb10-2c9c_20261202.json,
+Run,config_sha256,6cf9521776b954dfadc6db4818c6e9196774bb863299c8b00ca16cc87dadf764,hash of the pinned config before overrides
+Run,command-line overrides,see merged_from: one entry per source run,anything listed here differs from the pinned config
+Run,models run,gemma4-12b (nvfp4) gemma4-26b-a4b (nvfp4) gemma4-31b (nvfp4),
+Run,other GPU processes at start,none,
+Server,engine,vllm,
+Server,parallel slots (= users),varies by run: see merged_from (protocol studies use slots equal to the number of simultaneous users at each level),server restarted per level
+Server,gemma4-12b speed: version,0.33.0,ready in 252.1 s
+Server,gemma4-12b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-12B-it-NVFP4/snapshots/8965ad1c93dccb43e05e7882d98f2d32c0dd434d --served-model-name RedHatAI/gemma-4-12B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 1 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-12b speed: kv_cache_dtype,auto,
+Server,gemma4-12b speed: kv_cache_tokens,1452224,
+Server,gemma4-12b speed: kv_cache_tokens_logged,275588,
+Server,gemma4-12b speed: weights_loaded_gib,8.29,
+Server,gemma4-12b speed: kv_cache_available_gib,88.64,
+Server,gemma4-12b speed: max_concurrency_logged,67.28,
+Server,gemma4-12b speed: prefix_caching,True,
+Server,gemma4-12b speed: version,0.33.0,ready in 156.0 s
+Server,gemma4-12b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-12B-it-NVFP4/snapshots/8965ad1c93dccb43e05e7882d98f2d32c0dd434d --served-model-name RedHatAI/gemma-4-12B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 2 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-12b speed: kv_cache_dtype,auto,
+Server,gemma4-12b speed: kv_cache_tokens,1506368,
+Server,gemma4-12b speed: kv_cache_tokens_logged,285863,
+Server,gemma4-12b speed: weights_loaded_gib,8.29,
+Server,gemma4-12b speed: kv_cache_available_gib,91.94,
+Server,gemma4-12b speed: max_concurrency_logged,69.79,
+Server,gemma4-12b speed: prefix_caching,True,
+Server,gemma4-12b speed: version,0.33.0,ready in 156.1 s
+Server,gemma4-12b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-12B-it-NVFP4/snapshots/8965ad1c93dccb43e05e7882d98f2d32c0dd434d --served-model-name RedHatAI/gemma-4-12B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 4 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-12b speed: kv_cache_dtype,auto,
+Server,gemma4-12b speed: kv_cache_tokens,1502960,
+Server,gemma4-12b speed: kv_cache_tokens_logged,285217,
+Server,gemma4-12b speed: weights_loaded_gib,8.29,
+Server,gemma4-12b speed: kv_cache_available_gib,91.73,
+Server,gemma4-12b speed: max_concurrency_logged,69.63,
+Server,gemma4-12b speed: prefix_caching,True,
+Server,gemma4-12b speed: version,0.33.0,ready in 146.0 s
+Server,gemma4-12b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-12B-it-NVFP4/snapshots/8965ad1c93dccb43e05e7882d98f2d32c0dd434d --served-model-name RedHatAI/gemma-4-12B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 8 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-12b speed: kv_cache_dtype,auto,
+Server,gemma4-12b speed: kv_cache_tokens,1501504,
+Server,gemma4-12b speed: kv_cache_tokens_logged,284940,
+Server,gemma4-12b speed: weights_loaded_gib,8.29,
+Server,gemma4-12b speed: kv_cache_available_gib,91.65,
+Server,gemma4-12b speed: max_concurrency_logged,69.57,
+Server,gemma4-12b speed: prefix_caching,True,
+Server,gemma4-12b speed: version,0.33.0,ready in 146.0 s
+Server,gemma4-12b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-12B-it-NVFP4/snapshots/8965ad1c93dccb43e05e7882d98f2d32c0dd434d --served-model-name RedHatAI/gemma-4-12B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 16 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-12b speed: kv_cache_dtype,auto,
+Server,gemma4-12b speed: kv_cache_tokens,1502512,
+Server,gemma4-12b speed: kv_cache_tokens_logged,285132,
+Server,gemma4-12b speed: weights_loaded_gib,8.29,
+Server,gemma4-12b speed: kv_cache_available_gib,91.71,
+Server,gemma4-12b speed: max_concurrency_logged,69.61,
+Server,gemma4-12b speed: prefix_caching,True,
+Server,gemma4-12b speed: version,0.33.0,ready in 150.1 s
+Server,gemma4-12b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-12B-it-NVFP4/snapshots/8965ad1c93dccb43e05e7882d98f2d32c0dd434d --served-model-name RedHatAI/gemma-4-12B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 32 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-12b speed: kv_cache_dtype,auto,
+Server,gemma4-12b speed: kv_cache_tokens,1505920,
+Server,gemma4-12b speed: kv_cache_tokens_logged,285778,
+Server,gemma4-12b speed: weights_loaded_gib,8.29,
+Server,gemma4-12b speed: kv_cache_available_gib,91.91,
+Server,gemma4-12b speed: max_concurrency_logged,69.77,
+Server,gemma4-12b speed: prefix_caching,True,
+Server,gemma4-12b speed: version,0.33.0,ready in 150.0 s
+Server,gemma4-12b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-12B-it-NVFP4/snapshots/8965ad1c93dccb43e05e7882d98f2d32c0dd434d --served-model-name RedHatAI/gemma-4-12B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 64 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-12b speed: kv_cache_dtype,auto,
+Server,gemma4-12b speed: kv_cache_tokens,1497808,
+Server,gemma4-12b speed: kv_cache_tokens_logged,284239,
+Server,gemma4-12b speed: weights_loaded_gib,8.29,
+Server,gemma4-12b speed: kv_cache_available_gib,91.42,
+Server,gemma4-12b speed: max_concurrency_logged,69.39,
+Server,gemma4-12b speed: prefix_caching,True,
+Server,gemma4-12b speed: version,0.33.0,ready in 146.0 s
+Server,gemma4-12b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-12B-it-NVFP4/snapshots/8965ad1c93dccb43e05e7882d98f2d32c0dd434d --served-model-name RedHatAI/gemma-4-12B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 128 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-12b speed: kv_cache_dtype,auto,
+Server,gemma4-12b speed: kv_cache_tokens,1490256,
+Server,gemma4-12b speed: kv_cache_tokens_logged,282806,
+Server,gemma4-12b speed: weights_loaded_gib,8.29,
+Server,gemma4-12b speed: kv_cache_available_gib,90.96,
+Server,gemma4-12b speed: max_concurrency_logged,69.04,
+Server,gemma4-12b speed: prefix_caching,True,
+Server,gemma4-26b-a4b speed: version,0.33.0,ready in 480.2 s
+Server,gemma4-26b-a4b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-26B-A4B-it-NVFP4/snapshots/5557756b8dce33ac72f2bd702b11729fdba3b839 --served-model-name RedHatAI/gemma-4-26B-A4B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 1 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-26b-a4b speed: kv_cache_dtype,auto,
+Server,gemma4-26b-a4b speed: kv_cache_tokens,2266976,
+Server,gemma4-26b-a4b speed: kv_cache_tokens_logged,410718,
+Server,gemma4-26b-a4b speed: weights_loaded_gib,14.8,
+Server,gemma4-26b-a4b speed: kv_cache_available_gib,86.48,
+Server,gemma4-26b-a4b speed: max_concurrency_logged,100.27,
+Server,gemma4-26b-a4b speed: prefix_caching,True,
+Server,gemma4-26b-a4b speed: version,0.33.0,ready in 160.0 s
+Server,gemma4-26b-a4b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-26B-A4B-it-NVFP4/snapshots/5557756b8dce33ac72f2bd702b11729fdba3b839 --served-model-name RedHatAI/gemma-4-26B-A4B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 2 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-26b-a4b speed: kv_cache_dtype,auto,
+Server,gemma4-26b-a4b speed: kv_cache_tokens,2231968,
+Server,gemma4-26b-a4b speed: kv_cache_tokens_logged,404376,
+Server,gemma4-26b-a4b speed: weights_loaded_gib,14.8,
+Server,gemma4-26b-a4b speed: kv_cache_available_gib,85.14,
+Server,gemma4-26b-a4b speed: max_concurrency_logged,98.72,
+Server,gemma4-26b-a4b speed: prefix_caching,True,
+Server,gemma4-26b-a4b speed: version,0.33.0,ready in 152.0 s
+Server,gemma4-26b-a4b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-26B-A4B-it-NVFP4/snapshots/5557756b8dce33ac72f2bd702b11729fdba3b839 --served-model-name RedHatAI/gemma-4-26B-A4B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 4 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-26b-a4b speed: kv_cache_dtype,auto,
+Server,gemma4-26b-a4b speed: kv_cache_tokens,2237632,
+Server,gemma4-26b-a4b speed: kv_cache_tokens_logged,405402,
+Server,gemma4-26b-a4b speed: weights_loaded_gib,14.8,
+Server,gemma4-26b-a4b speed: kv_cache_available_gib,85.36,
+Server,gemma4-26b-a4b speed: max_concurrency_logged,98.98,
+Server,gemma4-26b-a4b speed: prefix_caching,True,
+Server,gemma4-26b-a4b speed: version,0.33.0,ready in 152.1 s
+Server,gemma4-26b-a4b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-26B-A4B-it-NVFP4/snapshots/5557756b8dce33ac72f2bd702b11729fdba3b839 --served-model-name RedHatAI/gemma-4-26B-A4B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 8 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-26b-a4b speed: kv_cache_dtype,auto,
+Server,gemma4-26b-a4b speed: kv_cache_tokens,2228304,
+Server,gemma4-26b-a4b speed: kv_cache_tokens_logged,403712,
+Server,gemma4-26b-a4b speed: weights_loaded_gib,14.8,
+Server,gemma4-26b-a4b speed: kv_cache_available_gib,85.0,
+Server,gemma4-26b-a4b speed: max_concurrency_logged,98.56,
+Server,gemma4-26b-a4b speed: prefix_caching,True,
+Server,gemma4-26b-a4b speed: version,0.33.0,ready in 152.1 s
+Server,gemma4-26b-a4b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-26B-A4B-it-NVFP4/snapshots/5557756b8dce33ac72f2bd702b11729fdba3b839 --served-model-name RedHatAI/gemma-4-26B-A4B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 16 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-26b-a4b speed: kv_cache_dtype,auto,
+Server,gemma4-26b-a4b speed: kv_cache_tokens,2234128,
+Server,gemma4-26b-a4b speed: kv_cache_tokens_logged,404767,
+Server,gemma4-26b-a4b speed: weights_loaded_gib,14.8,
+Server,gemma4-26b-a4b speed: kv_cache_available_gib,85.23,
+Server,gemma4-26b-a4b speed: max_concurrency_logged,98.82,
+Server,gemma4-26b-a4b speed: prefix_caching,True,
+Server,gemma4-26b-a4b speed: version,0.33.0,ready in 154.0 s
+Server,gemma4-26b-a4b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-26B-A4B-it-NVFP4/snapshots/5557756b8dce33ac72f2bd702b11729fdba3b839 --served-model-name RedHatAI/gemma-4-26B-A4B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 32 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-26b-a4b speed: kv_cache_dtype,auto,
+Server,gemma4-26b-a4b speed: kv_cache_tokens,2223744,
+Server,gemma4-26b-a4b speed: kv_cache_tokens_logged,402886,
+Server,gemma4-26b-a4b speed: weights_loaded_gib,14.8,
+Server,gemma4-26b-a4b speed: kv_cache_available_gib,84.83,
+Server,gemma4-26b-a4b speed: max_concurrency_logged,98.36,
+Server,gemma4-26b-a4b speed: prefix_caching,True,
+Server,gemma4-26b-a4b speed: version,0.33.0,ready in 174.1 s
+Server,gemma4-26b-a4b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-26B-A4B-it-NVFP4/snapshots/5557756b8dce33ac72f2bd702b11729fdba3b839 --served-model-name RedHatAI/gemma-4-26B-A4B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 64 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-26b-a4b speed: kv_cache_dtype,auto,
+Server,gemma4-26b-a4b speed: kv_cache_tokens,2229440,
+Server,gemma4-26b-a4b speed: kv_cache_tokens_logged,403918,
+Server,gemma4-26b-a4b speed: weights_loaded_gib,14.8,
+Server,gemma4-26b-a4b speed: kv_cache_available_gib,85.05,
+Server,gemma4-26b-a4b speed: max_concurrency_logged,98.61,
+Server,gemma4-26b-a4b speed: prefix_caching,True,
+Server,gemma4-26b-a4b speed: version,0.33.0,ready in 174.1 s
+Server,gemma4-26b-a4b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-26B-A4B-it-NVFP4/snapshots/5557756b8dce33ac72f2bd702b11729fdba3b839 --served-model-name RedHatAI/gemma-4-26B-A4B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 128 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-26b-a4b speed: kv_cache_dtype,auto,
+Server,gemma4-26b-a4b speed: kv_cache_tokens,2226880,
+Server,gemma4-26b-a4b speed: kv_cache_tokens_logged,403454,
+Server,gemma4-26b-a4b speed: weights_loaded_gib,14.8,
+Server,gemma4-26b-a4b speed: kv_cache_available_gib,84.95,
+Server,gemma4-26b-a4b speed: max_concurrency_logged,98.5,
+Server,gemma4-26b-a4b speed: prefix_caching,True,
+Server,gemma4-31b speed: version,0.33.0,ready in 260.1 s
+Server,gemma4-31b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-31B-it-NVFP4/snapshots/5df75ccad9b74546f5be758a2a68acc2e16bbc9b --served-model-name RedHatAI/gemma-4-31B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 1 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-31b speed: kv_cache_dtype,auto,
+Server,gemma4-31b speed: kv_cache_tokens,526464,
+Server,gemma4-31b speed: kv_cache_tokens_logged,95382,
+Server,gemma4-31b speed: weights_loaded_gib,18.69,
+Server,gemma4-31b speed: kv_cache_available_gib,80.33,
+Server,gemma4-31b speed: max_concurrency_logged,23.29,
+Server,gemma4-31b speed: prefix_caching,True,
+Server,gemma4-31b speed: version,0.33.0,ready in 220.1 s
+Server,gemma4-31b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-31B-it-NVFP4/snapshots/5df75ccad9b74546f5be758a2a68acc2e16bbc9b --served-model-name RedHatAI/gemma-4-31B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 2 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-31b speed: kv_cache_dtype,auto,
+Server,gemma4-31b speed: kv_cache_tokens,525440,
+Server,gemma4-31b speed: kv_cache_tokens_logged,95196,
+Server,gemma4-31b speed: weights_loaded_gib,18.69,
+Server,gemma4-31b speed: kv_cache_available_gib,80.18,
+Server,gemma4-31b speed: max_concurrency_logged,23.24,
+Server,gemma4-31b speed: prefix_caching,True,
+Server,gemma4-31b speed: version,0.33.0,ready in 208.1 s
+Server,gemma4-31b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-31B-it-NVFP4/snapshots/5df75ccad9b74546f5be758a2a68acc2e16bbc9b --served-model-name RedHatAI/gemma-4-31B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 4 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-31b speed: kv_cache_dtype,auto,
+Server,gemma4-31b speed: kv_cache_tokens,524960,
+Server,gemma4-31b speed: kv_cache_tokens_logged,95109,
+Server,gemma4-31b speed: weights_loaded_gib,18.69,
+Server,gemma4-31b speed: kv_cache_available_gib,80.1,
+Server,gemma4-31b speed: max_concurrency_logged,23.22,
+Server,gemma4-31b speed: prefix_caching,True,
+Server,gemma4-31b speed: version,0.33.0,ready in 208.1 s
+Server,gemma4-31b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-31B-it-NVFP4/snapshots/5df75ccad9b74546f5be758a2a68acc2e16bbc9b --served-model-name RedHatAI/gemma-4-31B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 8 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-31b speed: kv_cache_dtype,auto,
+Server,gemma4-31b speed: kv_cache_tokens,522784,
+Server,gemma4-31b speed: kv_cache_tokens_logged,94715,
+Server,gemma4-31b speed: weights_loaded_gib,18.69,
+Server,gemma4-31b speed: kv_cache_available_gib,79.77,
+Server,gemma4-31b speed: max_concurrency_logged,23.12,
+Server,gemma4-31b speed: prefix_caching,True,
+Server,gemma4-31b speed: version,0.33.0,ready in 228.1 s
+Server,gemma4-31b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-31B-it-NVFP4/snapshots/5df75ccad9b74546f5be758a2a68acc2e16bbc9b --served-model-name RedHatAI/gemma-4-31B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 16 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-31b speed: kv_cache_dtype,auto,
+Server,gemma4-31b speed: kv_cache_tokens,524112,
+Server,gemma4-31b speed: kv_cache_tokens_logged,94955,
+Server,gemma4-31b speed: weights_loaded_gib,18.69,
+Server,gemma4-31b speed: kv_cache_available_gib,79.97,
+Server,gemma4-31b speed: max_concurrency_logged,23.18,
+Server,gemma4-31b speed: prefix_caching,True,
+Server,gemma4-31b speed: version,0.33.0,ready in 202.1 s
+Server,gemma4-31b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-31B-it-NVFP4/snapshots/5df75ccad9b74546f5be758a2a68acc2e16bbc9b --served-model-name RedHatAI/gemma-4-31B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 32 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-31b speed: kv_cache_dtype,auto,
+Server,gemma4-31b speed: kv_cache_tokens,523632,
+Server,gemma4-31b speed: kv_cache_tokens_logged,94868,
+Server,gemma4-31b speed: weights_loaded_gib,18.69,
+Server,gemma4-31b speed: kv_cache_available_gib,79.9,
+Server,gemma4-31b speed: max_concurrency_logged,23.16,
+Server,gemma4-31b speed: prefix_caching,True,
+Server,gemma4-31b speed: version,0.33.0,ready in 226.1 s
+Server,gemma4-31b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-31B-it-NVFP4/snapshots/5df75ccad9b74546f5be758a2a68acc2e16bbc9b --served-model-name RedHatAI/gemma-4-31B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 64 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-31b speed: kv_cache_dtype,auto,
+Server,gemma4-31b speed: kv_cache_tokens,522064,
+Server,gemma4-31b speed: kv_cache_tokens_logged,94584,
+Server,gemma4-31b speed: weights_loaded_gib,18.69,
+Server,gemma4-31b speed: kv_cache_available_gib,79.66,
+Server,gemma4-31b speed: max_concurrency_logged,23.09,
+Server,gemma4-31b speed: prefix_caching,True,
+Server,gemma4-31b speed: version,0.33.0,ready in 216.1 s
+Server,gemma4-31b speed: command,"uv run --project /home/jcarte25/aiml-inference/serving/vllm --frozen vllm serve /home/jcarte25/aiml-inference/models/dell/models--RedHatAI--gemma-4-31B-it-NVFP4/snapshots/5df75ccad9b74546f5be758a2a68acc2e16bbc9b --served-model-name RedHatAI/gemma-4-31B-it-NVFP4 --host 127.0.0.1 --port 8100 --max-num-seqs 128 --max-model-len 4096 --gpu-memory-utilization 0.85 --default-chat-template-kwargs {""enable_thinking"":false} --reasoning-parser gemma4 --language-model-only",every server flag; the rest are engine defaults
+Server,gemma4-31b speed: kv_cache_dtype,auto,
+Server,gemma4-31b speed: kv_cache_tokens,521632,
+Server,gemma4-31b speed: kv_cache_tokens_logged,94506,
+Server,gemma4-31b speed: weights_loaded_gib,18.69,
+Server,gemma4-31b speed: kv_cache_available_gib,79.59,
+Server,gemma4-31b speed: max_concurrency_logged,23.07,
+Server,gemma4-31b speed: prefix_caching,True,
+Request,temperature,0,
+Request,max_tokens,256,
+Request,thinking,off,
+Request,cache_busting,each request's user message starts with a deterministic 8-hex nonce so the server's prompt cache cannot skip prefill,
+Request,timeout_s,1800,
+Sweep,concurrency_levels,1 2 4 8 16 32 64 128,
+Sweep,reps,5,batches per level; a batch is N simultaneous requests
+Sweep,warmup_max_tokens,16,warm-up is discarded
+Sweep,warmup_all_slots,True,one discarded batch at the highest level
+Sweep,order,"per model: load, warm-up, each prompt x each level x reps, unload",
+Prompts,file,prompts/prompts_v1.jsonl,
+Prompts,sha256,5c7772860192c2ae65e360358407585aca613810ddfa05687ff67b5b7a8e199d,
+Thresholds,pinned rule,"p95 TTFT <= 2.0 s and median per-request decode >= 10.0 tok/s, 0 errors",
+Thresholds,scenario: interactive,"p95 TTFT <= 2.0 s, decode >= 10.0 tok/s",
+Thresholds,scenario: relaxed,"p95 TTFT <= 5.0 s, decode >= 5.0 tok/s",
+Thresholds,scenario: strict,"p95 TTFT <= 1.0 s, decode >= 20.0 tok/s",
+Thresholds,decode statistics reported,"median, mean, p05, min",p05 = the slowest 5% of requests are below this
+Thresholds,capacity definition,"highest tested level that passes, with every lower level passing too",
+Quantization,all models,nvfp4,
+Model,RedHatAI/gemma-4-12B-it-NVFP4,revision 8965ad1c93dccb43e05e7882d98f2d32c0dd434d,1 weight files verified against pinned sha256: True (rehashed: False)
+Model,RedHatAI/gemma-4-26B-A4B-it-NVFP4,revision 5557756b8dce33ac72f2bd702b11729fdba3b839,1 weight files verified against pinned sha256: True (rehashed: False)
+Model,RedHatAI/gemma-4-31B-it-NVFP4,revision 5df75ccad9b74546f5be758a2a68acc2e16bbc9b,1 weight files verified against pinned sha256: True (rehashed: False)
+Thinking check,RedHatAI/gemma-4-12B-it-NVFP4: pinned_setting,"reasoning chars 0, answer chars 283",discarded 64-token probe; reasoning chars > 0 means thinking was on
+Thinking check,RedHatAI/gemma-4-26B-A4B-it-NVFP4: pinned_setting,"reasoning chars 0, answer chars 285",discarded 64-token probe; reasoning chars > 0 means thinking was on
+Thinking check,RedHatAI/gemma-4-31B-it-NVFP4: pinned_setting,"reasoning chars 0, answer chars 280",discarded 64-token probe; reasoning chars > 0 means thinking was on
+Power,source,"nvidia-smi power.draw on NVIDIA (GPU only; unified memory and CPU are not included, so use the wall meter for system power). Not recorded on Macs in 2.0.",
+Power,interval_s,1,
+Power,idle GPU power (W),3.66,mean over the idle baseline before loading
+Power,wall meter,not provided,wall_meter_w column is empty until --wall-csv is given
+Quality,tasks,"aime25, gpqa_diamond_cot_zeroshot, gsm8k_cot_zeroshot, humaneval_chat, ifeval, mmlu_pro",
+Quality,limit per task,per run: mmlu_pro+gpqa_diamond_cot_zeroshot+ifeval+gsm8k_cot_zeroshot+humaneval_chat+aime25=None,
+Quality,gen_kwargs,temperature=0,
+Quality,quality server,"32 slots, context 16384, max_gen_toks 4096",server restarted for the quality phase
+Quality,lm-eval version,0.4.13,

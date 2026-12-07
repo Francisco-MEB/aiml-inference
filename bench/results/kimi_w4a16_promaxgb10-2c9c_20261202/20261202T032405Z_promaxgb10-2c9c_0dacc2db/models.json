@@ -1,0 +1,25 @@
+[
+  {
+    "key": "kimi-dev-72b",
+    "tag": "cyankiwi/Kimi-Dev-72B-AWQ-4bit",
+    "repo": "cyankiwi/Kimi-Dev-72B-AWQ-4bit",
+    "revision": "d2c89703b80697378b8b94e699b7b58835e3fe6e",
+    "pinned_weight_files": 9,
+    "ok": true,
+    "checks": {
+      "model-00001-of-00009.safetensors": true,
+      "model-00002-of-00009.safetensors": true,
+      "model-00003-of-00009.safetensors": true,
+      "model-00004-of-00009.safetensors": true,
+      "model-00005-of-00009.safetensors": true,
+      "model-00006-of-00009.safetensors": true,
+      "model-00007-of-00009.safetensors": true,
+      "model-00008-of-00009.safetensors": true,
+      "model-00009-of-00009.safetensors": true
+    },
+    "missing": [],
+    "size_bytes": 44481971344,
+    "snapshot": "/home/jcarte25/aiml-inference/models/dell/models--cyankiwi--Kimi-Dev-72B-AWQ-4bit/snapshots/d2c89703b80697378b8b94e699b7b58835e3fe6e",
+    "rehashed": false
+  }
+]

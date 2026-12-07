@@ -1,0 +1,18 @@
+[
+  {
+    "key": "moonlight-16b-a3b",
+    "tag": "nm-testing/Moonlight-16B-A3B.w4a16",
+    "repo": "nm-testing/Moonlight-16B-A3B.w4a16",
+    "revision": "71548f52bf1b240d135fbf1481fa843f26fa4e71",
+    "pinned_weight_files": 2,
+    "ok": true,
+    "checks": {
+      "model-00001-of-00002.safetensors": true,
+      "model-00002-of-00002.safetensors": true
+    },
+    "missing": [],
+    "size_bytes": 9232839920,
+    "snapshot": "/home/jcarte25/aiml-inference/models/dell/models--nm-testing--Moonlight-16B-A3B.w4a16/snapshots/71548f52bf1b240d135fbf1481fa843f26fa4e71",
+    "rehashed": false
+  }
+]
